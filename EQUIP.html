@@ -419,8 +419,8 @@
       <span id="page-title">Dashboard</span>
     </div>
     <div class="topbar-right">
-      <span id="badgePartners" class="badge badge-navy">15 Partners</span>
-      <span id="badgeFunding" class="badge badge-gold">US$ 294.11M</span>
+      <span id="badgePartners" class="badge badge-navy">16 Partners</span>
+      <span id="badgeFunding" class="badge badge-gold">US$ 303.22M</span>
     </div>
   </header>
 
@@ -431,23 +431,23 @@
     <section id="page-overview" class="page active">
       <div class="page-hdr">
         <h1>DCAFS Overview</h1>
-        <p>Donor Committee on Agriculture and Food Security — 2026 Investment Snapshot, Malawi</p>
+        <p>Donor Committee on Agriculture and Food Security — Investment Snapshot, Malawi — updated November 2026</p>
       </div>
 
       <div class="stat-grid">
         <div class="stat-tile navy">
           <div class="stat-label">Total Annual Funding</div>
-          <div class="stat-value">$294.11M</div>
+          <div class="stat-value">$303.22M</div>
           <div class="stat-sub">Current Cycle Commitment</div>
         </div>
         <div class="stat-tile navy">
           <div class="stat-label">Development Partners</div>
-          <div class="stat-value">15</div>
+          <div class="stat-value">16</div>
           <div class="stat-sub">Active organisations</div>
         </div>
         <div class="stat-tile navy">
           <div class="stat-label">Total Projects</div>
-          <div class="stat-value">71</div>
+          <div class="stat-value">74</div>
           <div class="stat-sub">Across all DPs (2026)</div>
         </div>
         <div class="stat-tile navy">
@@ -659,18 +659,18 @@
       <div class="stat-grid">
         <div class="stat-tile navy">
           <div class="stat-label">Soybeans — Projects</div>
-          <div class="stat-value">15</div>
-          <div class="stat-sub">8 supporting donors</div>
-        </div>
-        <div class="stat-tile navy">
-          <div class="stat-label">Rice — Projects</div>
-          <div class="stat-value">11</div>
+          <div class="stat-value">17</div>
           <div class="stat-sub">9 supporting donors</div>
         </div>
+        <div class="stat-tile navy">
+          <div class="stat-label">Groundnuts — Projects</div>
+          <div class="stat-value">14</div>
+          <div class="stat-sub">7 supporting donors</div>
+        </div>
         <div class="stat-tile gold">
-          <div class="stat-label">Maize — Projects</div>
-          <div class="stat-value">8</div>
-          <div class="stat-sub">6 supporting donors</div>
+          <div class="stat-label">Rice — Projects</div>
+          <div class="stat-value">12</div>
+          <div class="stat-sub">10 supporting donors</div>
         </div>
       </div>
       <div class="grid-2">
@@ -777,191 +777,1082 @@
    HARDCODED DATA
 ═══════════════════════════════════════════════════════════════ */
 const DATA = {
-  partners: [
-    { name:'World Bank (WB)', projects:3, funding:124.24, chains:'Maize, Rice, Livestock, Apiculture/Beekeeping', chainCount:4 },
-    { name:'IFAD', projects:4, funding:83.15, chains:'Maize, Rice, Potatoes, Beans, Soybeans, Cassava, Bananas, Sesame', chainCount:8 },
-    { name:'European Union (EU)', projects:3, funding:17.84, chains:'Soybeans, Rice, Banana, Aquaculture, Apiculture/Beekeeping', chainCount:5 },
-    { name:'AfDB', projects:3, funding:17.29, chains:'Maize, Legumes, Fish, Fruits, Coffee', chainCount:5 },
-    { name:'FAO', projects:20, funding:12.73, chains:'Honey, Pigeon Peas, Fish, Tomatoes, Beans, Poultry/Chicken', chainCount:6 },
-    { name:'Irish Aid', projects:9, funding:10.67, chains:'Potatoes, Sweet potato, Cassava, Rice, Groundnuts, Maize, Chili, Soybeans, Sesame', chainCount:9 },
-    { name:'RNE', projects:3, funding:6.14, chains:'Rice, Chili, Maize, Groundnuts, Soybeans, Livestock', chainCount:6 },
-    { name:'AGRA', projects:3, funding:6.38, chains:'Maize, Soybeans, Groundnuts', chainCount:3 },
-    { name:'FCDO', projects:5, funding:6.08, chains:'Macadamia, Mangoes, Fish, Poultry/Chicken', chainCount:4 },
-    { name:'GDC (Embassy; KfW & GIZ)', projects:9, funding:4.34, chains:'Tomatoes, Onions, Sunflower, Honey, Soybeans, Rice, Aquaculture, Fruits, Livestock, Vegetables, Cocoa, Forestry, Poultry/Chicken', chainCount:13 },
-    { name:'UNICEF', projects:2, funding:3.12, chains:'Rice, Banana, Apiculture/Beekeeping, Soybeans, Aquaculture, Fruits, Vegetables, Livestock', chainCount:8 },
-    { name:'Japan/JICA', projects:2, funding:0.86, chains:'Rice', chainCount:1 },
-    { name:'WFP', projects:3, funding:0.92, chains:'Maize, Sorghum, Cowpeas, Sesame', chainCount:4 },
-    { name:'UNDP', projects:1, funding:0.30, chains:'Soybeans, Rice, Banana, Aquaculture, Apiculture/Beekeeping', chainCount:5 },
-    { name:'UN-Women', projects:1, funding:0.05, chains:'Horticulture, Legumes', chainCount:2 },
+  "partners": [
+    {
+      "name": "World Bank (WB)",
+      "projects": 3,
+      "funding": 124.24,
+      "chains": "Apiculture/Beekeeping, Poultry/Chicken, Horticulture, Maize, Rice, Livestock",
+      "chainCount": 6
+    },
+    {
+      "name": "IFAD",
+      "projects": 4,
+      "funding": 83.15,
+      "chains": "Livestock, Soybeans, Groundnuts, Sesame, Tomatoes, Onions, Cassava, Banana, Beans, Potatoes, Maize, Rice, Sunflower, Honey",
+      "chainCount": 14
+    },
+    {
+      "name": "European Union (EU)",
+      "projects": 3,
+      "funding": 17.84,
+      "chains": "Apiculture/Beekeeping, Aquaculture, Soybeans, Banana, Rice",
+      "chainCount": 5
+    },
+    {
+      "name": "AfDB",
+      "projects": 3,
+      "funding": 17.29,
+      "chains": "Beans, Maize",
+      "chainCount": 2
+    },
+    {
+      "name": "FAO",
+      "projects": 20,
+      "funding": 12.73,
+      "chains": "Honey, Pigeon Peas, Fish, Tomatoes, Beans, Poultry/Chicken",
+      "chainCount": 6
+    },
+    {
+      "name": "Irish Aid",
+      "projects": 9,
+      "funding": 10.67,
+      "chains": "Soybeans, Groundnuts, Chili, Maize, Rice, Sweet potato, Cassava, Potatoes, Sesame",
+      "chainCount": 9
+    },
+    {
+      "name": "US Embassy (USDA)",
+      "projects": 3,
+      "funding": 9.07,
+      "chains": "",
+      "chainCount": 0
+    },
+    {
+      "name": "AGRA",
+      "projects": 3,
+      "funding": 6.38,
+      "chains": "Soybeans, Groundnuts, Beans, Maize",
+      "chainCount": 4
+    },
+    {
+      "name": "RNE",
+      "projects": 3,
+      "funding": 6.14,
+      "chains": "Soybeans, Groundnuts, Chili, Maize, Rice, Livestock, Beans",
+      "chainCount": 7
+    },
+    {
+      "name": "FCDO",
+      "projects": 5,
+      "funding": 6.08,
+      "chains": "Macadamia, Mangoes, Poultry/Chicken, Fish",
+      "chainCount": 4
+    },
+    {
+      "name": "GDC (Embassy; KfW & GIZ)",
+      "projects": 9,
+      "funding": 4.34,
+      "chains": "",
+      "chainCount": 0
+    },
+    {
+      "name": "UNICEF",
+      "projects": 2,
+      "funding": 3.12,
+      "chains": "Apiculture/Beekeeping, Aquaculture, Soybeans, Banana, Rice, Livestock, Fruits, Vegetables",
+      "chainCount": 8
+    },
+    {
+      "name": "WFP",
+      "projects": 3,
+      "funding": 0.92,
+      "chains": "Pigeon Peas, Sweet potato, Groundnuts, Cowpeas, Millet, Sorghum, Cassava, Beans, Potatoes, Maize, Rice, Sesame",
+      "chainCount": 12
+    },
+    {
+      "name": "Japan/JICA",
+      "projects": 2,
+      "funding": 0.86,
+      "chains": "Rice",
+      "chainCount": 1
+    },
+    {
+      "name": "UNDP",
+      "projects": 1,
+      "funding": 0.3,
+      "chains": "Apiculture/Beekeeping, Aquaculture, Soybeans, Banana, Rice",
+      "chainCount": 5
+    },
+    {
+      "name": "UN-Women",
+      "projects": 1,
+      "funding": 0.09,
+      "chains": "Horticulture, Legumes",
+      "chainCount": 2
+    }
   ],
-  budget: [
-    { area:'Agriculture Diversification', pct:40 },
-    { area:'Irrigation Development', pct:25 },
-    { area:'Agriculture Research', pct:10 },
-    { area:'Mega Farms', pct:8 },
-    { area:'Structured Markets', pct:7 },
-    { area:'Farm Inputs', pct:6 },
-    { area:'Agriculture Mechanization', pct:4 }
+  "budget": [
+    {
+      "area": "Agriculture Diversification",
+      "pct": 45.3
+    },
+    {
+      "area": "Irrigation Development",
+      "pct": 20.9
+    },
+    {
+      "area": "Agriculture Research",
+      "pct": 9.7
+    },
+    {
+      "area": "Farm Inputs",
+      "pct": 9.6
+    },
+    {
+      "area": "Structured Markets",
+      "pct": 6.8
+    },
+    {
+      "area": "Agriculture Mechanization",
+      "pct": 3.9
+    },
+    {
+      "area": "Mega Farms",
+      "pct": 3.8
+    }
   ],
-  trends: [
-    { year:'FY 2015/16', multi:1200.00, commitment: 353.25, disbursement: 219.58, projects: 0 },
-    { year:'FY 2016/17', multi:1463.20, commitment: 493.50, disbursement: 198.00, projects: 99 },
-    { year:'FY 2017/18', multi:1728.00, commitment: 341.11, disbursement: 308.00, projects: 88 },
-    { year:'FY 2018/19', multi:1597.00, commitment: 340.35, disbursement: 270.77, projects: 95 },
-    { year:'FY 2019/20', multi:1703.00, commitment: 375.14, disbursement: 249.28, projects: 107 },
-    { year:'FY 2020/21', multi:1818.00, commitment: 361.33, disbursement: 329.75, projects: 112 },
-    { year:'FY 2021/22', multi:1939.85, commitment: 418.00, disbursement: 332.00, projects: 103 },
-    { year:'FY 2022/23', multi:2191.00, commitment: 486.96, disbursement: 340.87, projects: 76 },
-    { year:'FY 2023/24', multi:2500.00, commitment: 556.26, disbursement: 511.94, projects: 89 },
-    { year:'FY 2024/25', multi:1622.79, commitment: 360.59, disbursement: 275.80, projects: 68 },
-    { year:'FY 2025/26', multi:1470.57, commitment: 294.11, disbursement: 220.59, projects: 71 }
+  "trends": [
+    {
+      "year": "FY 2015/16",
+      "multi": 1200.0,
+      "commitment": 353.25,
+      "disbursement": 219.58,
+      "projects": 0
+    },
+    {
+      "year": "FY 2016/17",
+      "multi": 1463.2,
+      "commitment": 493.5,
+      "disbursement": 198.0,
+      "projects": 99
+    },
+    {
+      "year": "FY 2017/18",
+      "multi": 1728.0,
+      "commitment": 341.11,
+      "disbursement": 308.0,
+      "projects": 88
+    },
+    {
+      "year": "FY 2018/19",
+      "multi": 1597.0,
+      "commitment": 340.35,
+      "disbursement": 270.77,
+      "projects": 95
+    },
+    {
+      "year": "FY 2019/20",
+      "multi": 1703.0,
+      "commitment": 375.14,
+      "disbursement": 249.28,
+      "projects": 107
+    },
+    {
+      "year": "FY 2020/21",
+      "multi": 1818.0,
+      "commitment": 361.33,
+      "disbursement": 329.75,
+      "projects": 112
+    },
+    {
+      "year": "FY 2021/22",
+      "multi": 1939.85,
+      "commitment": 418.0,
+      "disbursement": 332.0,
+      "projects": 103
+    },
+    {
+      "year": "FY 2022/23",
+      "multi": 2191.0,
+      "commitment": 486.96,
+      "disbursement": 340.87,
+      "projects": 76
+    },
+    {
+      "year": "FY 2023/24",
+      "multi": 2500.0,
+      "commitment": 556.26,
+      "disbursement": 511.94,
+      "projects": 89
+    },
+    {
+      "year": "FY 2024/25",
+      "multi": 1622.79,
+      "commitment": 360.59,
+      "disbursement": 275.8,
+      "projects": 68
+    },
+    {
+      "year": "FY 2025/26",
+      "multi": 1516.15,
+      "commitment": 303.22,
+      "disbursement": 221.93,
+      "projects": 74
+    }
   ],
-  geo: [
-    { district: 'Lilongwe', projects: 15 },
-    { district: 'Mzimba', projects: 12 },
-    { district: 'Kasungu', projects: 11 },
-    { district: 'Dowa', projects: 10 },
-    { district: 'Blantyre', projects: 9 },
-    { district: 'Salima', projects: 8 },
-    { district: 'Mangochi', projects: 8 },
-    { district: 'Dedza', projects: 7 },
-    { district: 'Rumphi', projects: 7 },
-    { district: 'Mchinji', projects: 6 },
-    { district: 'Ntchisi', projects: 6 },
-    { district: 'Nsanje', projects: 6 },
-    { district: 'Chikwawa', projects: 6 },
-    { district: 'Zomba', projects: 6 },
-    { district: 'Machinga', projects: 5 },
-    { district: 'Thyolo', projects: 5 },
-    { district: 'Mulanje', projects: 5 },
-    { district: 'Phalombe', projects: 5 },
-    { district: 'Chiradzulu', projects: 4 },
-    { district: 'Balaka', projects: 4 },
-    { district: 'Nkhotakota', projects: 4 },
-    { district: 'Karonga', projects: 4 },
-    { district: 'Chitipa', projects: 3 },
-    { district: 'Nkhata Bay', projects: 3 },
-    { district: 'Ntcheu', projects: 3 },
-    { district: 'Mwanza', projects: 2 },
-    { district: 'Neno', projects: 2 },
-    { district: 'Likoma', projects: 1 }
+  "geo": [
+    {
+      "district": "Mzimba",
+      "projects": 23
+    },
+    {
+      "district": "Kasungu",
+      "projects": 20
+    },
+    {
+      "district": "Lilongwe",
+      "projects": 17
+    },
+    {
+      "district": "Dowa",
+      "projects": 15
+    },
+    {
+      "district": "Zomba",
+      "projects": 14
+    },
+    {
+      "district": "Rumphi",
+      "projects": 13
+    },
+    {
+      "district": "Nkhata Bay",
+      "projects": 13
+    },
+    {
+      "district": "Nsanje",
+      "projects": 12
+    },
+    {
+      "district": "Salima",
+      "projects": 12
+    },
+    {
+      "district": "Thyolo",
+      "projects": 12
+    },
+    {
+      "district": "Karonga",
+      "projects": 12
+    },
+    {
+      "district": "Mangochi",
+      "projects": 11
+    },
+    {
+      "district": "Dedza",
+      "projects": 11
+    },
+    {
+      "district": "Mchinji",
+      "projects": 11
+    },
+    {
+      "district": "Phalombe",
+      "projects": 11
+    },
+    {
+      "district": "Nkhotakota",
+      "projects": 11
+    },
+    {
+      "district": "Blantyre",
+      "projects": 10
+    },
+    {
+      "district": "Ntchisi",
+      "projects": 9
+    },
+    {
+      "district": "Mulanje",
+      "projects": 9
+    },
+    {
+      "district": "Chitipa",
+      "projects": 9
+    },
+    {
+      "district": "Ntcheu",
+      "projects": 8
+    },
+    {
+      "district": "Chikwawa",
+      "projects": 7
+    },
+    {
+      "district": "Machinga",
+      "projects": 7
+    },
+    {
+      "district": "Chiradzulu",
+      "projects": 7
+    },
+    {
+      "district": "Balaka",
+      "projects": 6
+    },
+    {
+      "district": "Neno",
+      "projects": 5
+    },
+    {
+      "district": "Mwanza",
+      "projects": 4
+    },
+    {
+      "district": "Likoma",
+      "projects": 1
+    }
   ],
-  densityProjects: [
-    {vc:'Soybeans',val:15},{vc:'Rice',val:11},{vc:'Maize',val:8},{vc:'Aquaculture',val:7},
-    {vc:'Groundnuts',val:6},{vc:'Potatoes',val:5},{vc:'Livestock',val:5},{vc:'Fruits',val:4},
-    {vc:'Apiculture/Beekeeping',val:4},{vc:'Legumes',val:3},{vc:'Chili',val:3},{vc:'Banana',val:3},
-    {vc:'Vegetables',val:3},{vc:'Honey',val:3},{vc:'Sunflower',val:3},{vc:'Poultry/Chicken',val:3},
-    {vc:'Fish',val:3},
+  "densityProjects": [
+    {
+      "vc": "Soybeans",
+      "val": 17
+    },
+    {
+      "vc": "Groundnuts",
+      "val": 14
+    },
+    {
+      "vc": "Rice",
+      "val": 12
+    },
+    {
+      "vc": "Beans",
+      "val": 12
+    },
+    {
+      "vc": "Maize",
+      "val": 11
+    },
+    {
+      "vc": "Livestock",
+      "val": 8
+    },
+    {
+      "vc": "Aquaculture",
+      "val": 7
+    },
+    {
+      "vc": "Banana",
+      "val": 5
+    },
+    {
+      "vc": "Apiculture/Beekeeping",
+      "val": 4
+    },
+    {
+      "vc": "Poultry/Chicken",
+      "val": 4
+    },
+    {
+      "vc": "Potatoes",
+      "val": 4
+    },
+    {
+      "vc": "Fruits",
+      "val": 4
+    },
+    {
+      "vc": "Cassava",
+      "val": 3
+    },
+    {
+      "vc": "Fish",
+      "val": 3
+    },
+    {
+      "vc": "Pigeon Peas",
+      "val": 3
+    },
+    {
+      "vc": "Sesame",
+      "val": 3
+    },
+    {
+      "vc": "Chili",
+      "val": 3
+    },
+    {
+      "vc": "Cowpeas",
+      "val": 3
+    },
+    {
+      "vc": "Vegetables",
+      "val": 3
+    },
+    {
+      "vc": "Sorghum",
+      "val": 3
+    },
+    {
+      "vc": "Honey",
+      "val": 2
+    },
+    {
+      "vc": "Horticulture",
+      "val": 2
+    },
+    {
+      "vc": "Sunflower",
+      "val": 2
+    },
+    {
+      "vc": "Sweet potato",
+      "val": 2
+    },
+    {
+      "vc": "Tomatoes",
+      "val": 2
+    },
+    {
+      "vc": "Forestry",
+      "val": 2
+    },
+    {
+      "vc": "Macadamia",
+      "val": 2
+    },
+    {
+      "vc": "Mangoes",
+      "val": 2
+    },
+    {
+      "vc": "Cocoa",
+      "val": 1
+    },
+    {
+      "vc": "Legumes",
+      "val": 1
+    },
+    {
+      "vc": "Millet",
+      "val": 1
+    },
+    {
+      "vc": "Moringa",
+      "val": 1
+    },
+    {
+      "vc": "Mushroom",
+      "val": 1
+    },
+    {
+      "vc": "Onions",
+      "val": 1
+    }
   ],
-  densityDonors: [
-    {vc:'Rice',val:9},{vc:'Soybeans',val:8},{vc:'Maize',val:6},{vc:'Aquaculture',val:4},
-    {vc:'Livestock',val:4},{vc:'Apiculture/Beekeeping',val:4},{vc:'Groundnuts',val:3},
-    {vc:'Fruits',val:3},{vc:'Fish',val:3},{vc:'Poultry/Chicken',val:3},{vc:'Banana',val:3},
+  "densityDonors": [
+    {
+      "vc": "Soybeans",
+      "val": 9
+    },
+    {
+      "vc": "Groundnuts",
+      "val": 7
+    },
+    {
+      "vc": "Rice",
+      "val": 10
+    },
+    {
+      "vc": "Beans",
+      "val": 8
+    },
+    {
+      "vc": "Maize",
+      "val": 9
+    },
+    {
+      "vc": "Livestock",
+      "val": 5
+    },
+    {
+      "vc": "Aquaculture",
+      "val": 4
+    },
+    {
+      "vc": "Banana",
+      "val": 5
+    },
+    {
+      "vc": "Apiculture/Beekeeping",
+      "val": 4
+    },
+    {
+      "vc": "Poultry/Chicken",
+      "val": 4
+    },
+    {
+      "vc": "Potatoes",
+      "val": 3
+    },
+    {
+      "vc": "Fruits",
+      "val": 2
+    },
+    {
+      "vc": "Cassava",
+      "val": 3
+    },
+    {
+      "vc": "Fish",
+      "val": 3
+    },
+    {
+      "vc": "Pigeon Peas",
+      "val": 3
+    },
+    {
+      "vc": "Sesame",
+      "val": 3
+    },
+    {
+      "vc": "Chili",
+      "val": 2
+    },
+    {
+      "vc": "Cowpeas",
+      "val": 2
+    },
+    {
+      "vc": "Vegetables",
+      "val": 2
+    },
+    {
+      "vc": "Sorghum",
+      "val": 1
+    },
+    {
+      "vc": "Honey",
+      "val": 2
+    },
+    {
+      "vc": "Horticulture",
+      "val": 2
+    },
+    {
+      "vc": "Sunflower",
+      "val": 2
+    },
+    {
+      "vc": "Sweet potato",
+      "val": 2
+    },
+    {
+      "vc": "Tomatoes",
+      "val": 2
+    },
+    {
+      "vc": "Forestry",
+      "val": 1
+    },
+    {
+      "vc": "Macadamia",
+      "val": 1
+    },
+    {
+      "vc": "Mangoes",
+      "val": 1
+    },
+    {
+      "vc": "Cocoa",
+      "val": 1
+    },
+    {
+      "vc": "Legumes",
+      "val": 1
+    },
+    {
+      "vc": "Millet",
+      "val": 1
+    },
+    {
+      "vc": "Moringa",
+      "val": 1
+    },
+    {
+      "vc": "Mushroom",
+      "val": 1
+    },
+    {
+      "vc": "Onions",
+      "val": 1
+    }
   ],
-  vcFull: [
-    {rank:1,vc:'Soybeans',partners:'AGRA, EU, GDC, IFAD, Irish Aid, RNE, UNDP, UNICEF',donors:8,projects:15},
-    {rank:2,vc:'Rice',partners:'EU, GDC, IFAD, Irish Aid, Japan/JICA, RNE, UNDP, UNICEF, WB',donors:9,projects:11},
-    {rank:3,vc:'Maize',partners:'AGRA, AfDB, IFAD, Irish Aid, RNE, WB',donors:6,projects:8},
-    {rank:4,vc:'Aquaculture',partners:'EU, GDC, UNDP, UNICEF',donors:4,projects:7},
-    {rank:5,vc:'Groundnuts',partners:'AGRA, Irish Aid, RNE',donors:3,projects:6},
-    {rank:6,vc:'Livestock',partners:'GDC, RNE, UNICEF, WB',donors:4,projects:5},
-    {rank:7,vc:'Potatoes',partners:'IFAD, Irish Aid',donors:2,projects:5},
-    {rank:8,vc:'Apiculture/Beekeeping',partners:'EU, UNDP, UNICEF, WB',donors:4,projects:4},
-    {rank:9,vc:'Fruits',partners:'AfDB, GDC, UNICEF',donors:3,projects:4},
-    {rank:10,vc:'Fish',partners:'AfDB, FAO, FCDO',donors:3,projects:3},
-    {rank:11,vc:'Poultry/Chicken',partners:'FAO, FCDO, GDC',donors:3,projects:3},
-    {rank:12,vc:'Sunflower',partners:'GDC',donors:1,projects:3},
-    {rank:13,vc:'Honey',partners:'FAO, GDC',donors:2,projects:3},
-    {rank:14,vc:'Vegetables',partners:'GDC, UNICEF',donors:2,projects:3},
-    {rank:15,vc:'Banana',partners:'EU, UNDP, UNICEF',donors:3,projects:3},
-    {rank:16,vc:'Chili',partners:'Irish Aid, RNE',donors:2,projects:3},
-    {rank:17,vc:'Legumes',partners:'AfDB, UN-Women',donors:2,projects:3},
-    {rank:18,vc:'Macadamia',partners:'FCDO',donors:1,projects:2},
-    {rank:19,vc:'Mangoes',partners:'FCDO',donors:1,projects:2},
-    {rank:20,vc:'Beans',partners:'FAO, IFAD',donors:2,projects:2},
-    {rank:21,vc:'Cassava',partners:'IFAD, Irish Aid',donors:2,projects:2},
-    {rank:22,vc:'Sesame',partners:'IFAD, Irish Aid',donors:2,projects:2},
-    {rank:23,vc:'Tomatoes',partners:'FAO, GDC',donors:2,projects:2},
-    {rank:24,vc:'Bananas',partners:'IFAD',donors:1,projects:1},
-    {rank:25,vc:'Onions',partners:'GDC',donors:1,projects:1},
-    {rank:26,vc:'Cocoa',partners:'GDC',donors:1,projects:1},
-    {rank:27,vc:'Forestry',partners:'GDC',donors:1,projects:1},
-    {rank:28,vc:'Sweet potato',partners:'Irish Aid',donors:1,projects:1},
-    {rank:29,vc:'Coffee',partners:'AfDB',donors:1,projects:1},
-    {rank:30,vc:'Pigeon Peas',partners:'FAO',donors:1,projects:1},
-    {rank:31,vc:'Horticulture',partners:'UN-Women',donors:1,projects:1},
+  "vcFull": [
+    {
+      "vc": "Soybeans",
+      "partners": "IFAD, EU, Irish Aid, US Embassy, AGRA, RNE, GDC, UNICEF, UNDP",
+      "donors": 9,
+      "projects": 17,
+      "rank": 1
+    },
+    {
+      "vc": "Groundnuts",
+      "partners": "IFAD, Irish Aid, US Embassy, AGRA, RNE, GDC, WFP",
+      "donors": 7,
+      "projects": 14,
+      "rank": 2
+    },
+    {
+      "vc": "Rice",
+      "partners": "WB, IFAD, EU, Irish Aid, RNE, GDC, UNICEF, WFP, Japan/JICA, UNDP",
+      "donors": 10,
+      "projects": 12,
+      "rank": 3
+    },
+    {
+      "vc": "Beans",
+      "partners": "IFAD, AfDB, FAO, US Embassy, AGRA, RNE, GDC, WFP",
+      "donors": 8,
+      "projects": 12,
+      "rank": 4
+    },
+    {
+      "vc": "Maize",
+      "partners": "WB, IFAD, AfDB, Irish Aid, US Embassy, AGRA, RNE, GDC, WFP",
+      "donors": 9,
+      "projects": 11,
+      "rank": 5
+    },
+    {
+      "vc": "Livestock",
+      "partners": "WB, IFAD, RNE, GDC, UNICEF",
+      "donors": 5,
+      "projects": 8,
+      "rank": 6
+    },
+    {
+      "vc": "Aquaculture",
+      "partners": "EU, GDC, UNICEF, UNDP",
+      "donors": 4,
+      "projects": 7,
+      "rank": 7
+    },
+    {
+      "vc": "Banana",
+      "partners": "IFAD, EU, GDC, UNICEF, UNDP",
+      "donors": 5,
+      "projects": 5,
+      "rank": 8
+    },
+    {
+      "vc": "Apiculture/Beekeeping",
+      "partners": "WB, EU, UNICEF, UNDP",
+      "donors": 4,
+      "projects": 4,
+      "rank": 9
+    },
+    {
+      "vc": "Poultry/Chicken",
+      "partners": "WB, FAO, FCDO, GDC",
+      "donors": 4,
+      "projects": 4,
+      "rank": 10
+    },
+    {
+      "vc": "Potatoes",
+      "partners": "IFAD, Irish Aid, WFP",
+      "donors": 3,
+      "projects": 4,
+      "rank": 11
+    },
+    {
+      "vc": "Fruits",
+      "partners": "GDC, UNICEF",
+      "donors": 2,
+      "projects": 4,
+      "rank": 12
+    },
+    {
+      "vc": "Cassava",
+      "partners": "IFAD, Irish Aid, WFP",
+      "donors": 3,
+      "projects": 3,
+      "rank": 13
+    },
+    {
+      "vc": "Fish",
+      "partners": "FAO, FCDO, GDC",
+      "donors": 3,
+      "projects": 3,
+      "rank": 14
+    },
+    {
+      "vc": "Pigeon Peas",
+      "partners": "FAO, US Embassy, WFP",
+      "donors": 3,
+      "projects": 3,
+      "rank": 15
+    },
+    {
+      "vc": "Sesame",
+      "partners": "IFAD, Irish Aid, WFP",
+      "donors": 3,
+      "projects": 3,
+      "rank": 16
+    },
+    {
+      "vc": "Chili",
+      "partners": "Irish Aid, RNE",
+      "donors": 2,
+      "projects": 3,
+      "rank": 17
+    },
+    {
+      "vc": "Cowpeas",
+      "partners": "US Embassy, WFP",
+      "donors": 2,
+      "projects": 3,
+      "rank": 18
+    },
+    {
+      "vc": "Vegetables",
+      "partners": "GDC, UNICEF",
+      "donors": 2,
+      "projects": 3,
+      "rank": 19
+    },
+    {
+      "vc": "Sorghum",
+      "partners": "WFP",
+      "donors": 1,
+      "projects": 3,
+      "rank": 20
+    },
+    {
+      "vc": "Honey",
+      "partners": "IFAD, FAO",
+      "donors": 2,
+      "projects": 2,
+      "rank": 21
+    },
+    {
+      "vc": "Horticulture",
+      "partners": "WB, UN-Women",
+      "donors": 2,
+      "projects": 2,
+      "rank": 22
+    },
+    {
+      "vc": "Sunflower",
+      "partners": "IFAD, GDC",
+      "donors": 2,
+      "projects": 2,
+      "rank": 23
+    },
+    {
+      "vc": "Sweet potato",
+      "partners": "Irish Aid, WFP",
+      "donors": 2,
+      "projects": 2,
+      "rank": 24
+    },
+    {
+      "vc": "Tomatoes",
+      "partners": "IFAD, FAO",
+      "donors": 2,
+      "projects": 2,
+      "rank": 25
+    },
+    {
+      "vc": "Forestry",
+      "partners": "GDC",
+      "donors": 1,
+      "projects": 2,
+      "rank": 26
+    },
+    {
+      "vc": "Macadamia",
+      "partners": "FCDO",
+      "donors": 1,
+      "projects": 2,
+      "rank": 27
+    },
+    {
+      "vc": "Mangoes",
+      "partners": "FCDO",
+      "donors": 1,
+      "projects": 2,
+      "rank": 28
+    },
+    {
+      "vc": "Cocoa",
+      "partners": "GDC",
+      "donors": 1,
+      "projects": 1,
+      "rank": 29
+    },
+    {
+      "vc": "Legumes",
+      "partners": "UN-Women",
+      "donors": 1,
+      "projects": 1,
+      "rank": 30
+    },
+    {
+      "vc": "Millet",
+      "partners": "WFP",
+      "donors": 1,
+      "projects": 1,
+      "rank": 31
+    },
+    {
+      "vc": "Moringa",
+      "partners": "US Embassy",
+      "donors": 1,
+      "projects": 1,
+      "rank": 32
+    },
+    {
+      "vc": "Mushroom",
+      "partners": "GDC",
+      "donors": 1,
+      "projects": 1,
+      "rank": 33
+    },
+    {
+      "vc": "Onions",
+      "partners": "IFAD",
+      "donors": 1,
+      "projects": 1,
+      "rank": 34
+    }
   ],
-  topTier: [
-    {crop:'Soybeans',projects:15,donors:8,partners:'AGRA, EU, GDC, IFAD, Irish Aid, RNE, UNDP, UNICEF'},
-    {crop:'Rice',projects:11,donors:9,partners:'EU, GDC, IFAD, Irish Aid, Japan/JICA, RNE, UNDP, UNICEF, WB'},
-    {crop:'Maize',projects:8,donors:6,partners:'AGRA, AfDB, IFAD, Irish Aid, RNE, WB'},
+  "topTier": [
+    {
+      "crop": "Soybeans",
+      "projects": 17,
+      "donors": 9,
+      "partners": "IFAD, EU, Irish Aid, US Embassy, AGRA, RNE, GDC, UNICEF, UNDP"
+    },
+    {
+      "crop": "Groundnuts",
+      "projects": 14,
+      "donors": 7,
+      "partners": "IFAD, Irish Aid, US Embassy, AGRA, RNE, GDC, WFP"
+    },
+    {
+      "crop": "Rice",
+      "projects": 12,
+      "donors": 10,
+      "partners": "WB, IFAD, EU, Irish Aid, RNE, GDC, UNICEF, WFP, Japan/JICA, UNDP"
+    }
   ],
-  thematic: [
-    {freq:3,topic:'Soil health / climate-smart agriculture'},
-    {freq:2,topic:'Agriculture financing / access to finance'},
-    {freq:2,topic:'Agriculture commercialization'},
-    {freq:2,topic:'Irrigation development'},
-    {freq:1,topic:'Seed systems'},
-    {freq:1,topic:'Digital agriculture / innovations'},
+  "thematic": [
+    {
+      "freq": 3,
+      "topic": "Soil health / climate-smart agriculture"
+    },
+    {
+      "freq": 2,
+      "topic": "Agriculture financing / access to finance"
+    },
+    {
+      "freq": 2,
+      "topic": "Agriculture commercialization"
+    },
+    {
+      "freq": 2,
+      "topic": "Irrigation development"
+    },
+    {
+      "freq": 1,
+      "topic": "Seed systems"
+    },
+    {
+      "freq": 1,
+      "topic": "Digital agriculture / innovations"
+    }
   ],
-  policy: [
-    {freq:3,topic:'JSR schedule and robust M&E system'},
-    {freq:2,topic:'FISP reforms'},
-    {freq:1,topic:'NFRA/maize procurement/MVAC'},
-    {freq:1,topic:'Honest stakeholder engagement in policy'},
+  "policy": [
+    {
+      "freq": 3,
+      "topic": "JSR schedule and robust M&E system"
+    },
+    {
+      "freq": 2,
+      "topic": "FISP reforms"
+    },
+    {
+      "freq": 1,
+      "topic": "NFRA/maize procurement/MVAC"
+    },
+    {
+      "freq": 1,
+      "topic": "Honest stakeholder engagement in policy"
+    }
   ],
-  policySuccess: [
-    {freq:3,topic:'Alignment of DCAFS programs to MW2063 & MIP-1'},
-    {freq:2,topic:'Quality Troika & PS meetings'},
-    {freq:2,topic:'Rolling talking points & statements'},
-    {freq:1,topic:'Policy/legislation reform / implementation'},
-    {freq:1,topic:'Quality high-level policy dialogue'},
-    {freq:0,topic:"Govt's responsiveness / change of practice"},
-    {freq:0,topic:"DCAFS's responsiveness to supporting government"},
+  "policySuccess": [
+    {
+      "freq": 3,
+      "topic": "Alignment of DCAFS programs to MW2063 & MIP-1"
+    },
+    {
+      "freq": 2,
+      "topic": "Quality Troika & PS meetings"
+    },
+    {
+      "freq": 2,
+      "topic": "Rolling talking points & statements"
+    },
+    {
+      "freq": 1,
+      "topic": "Policy/legislation reform / implementation"
+    },
+    {
+      "freq": 1,
+      "topic": "Quality high-level policy dialogue"
+    },
+    {
+      "freq": 0,
+      "topic": "Govt's responsiveness / change of practice"
+    },
+    {
+      "freq": 0,
+      "topic": "DCAFS's responsiveness to supporting government"
+    }
   ],
-  policyImprove: [
-    {freq:3,topic:'Policy/legislation reforms / implementation'},
-    {freq:2,topic:'Quality Troika & PS meetings'},
-    {freq:2,topic:'Quality high-level dialogue (Troika HOC/HOMs and Minister)'},
-    {freq:2,topic:'Rolling talking points & statements'},
-    {freq:1,topic:'Alignment of DCAFS programs to MW2063 & MIP-1'},
-    {freq:1,topic:"DCAFS's responsiveness to supporting government"},
-    {freq:0,topic:"Govt's responsiveness / change of practice"},
+  "policyImprove": [
+    {
+      "freq": 3,
+      "topic": "Policy/legislation reforms / implementation"
+    },
+    {
+      "freq": 2,
+      "topic": "Quality Troika & PS meetings"
+    },
+    {
+      "freq": 2,
+      "topic": "Quality high-level dialogue (Troika HOC/HOMs and Minister)"
+    },
+    {
+      "freq": 2,
+      "topic": "Rolling talking points & statements"
+    },
+    {
+      "freq": 1,
+      "topic": "Alignment of DCAFS programs to MW2063 & MIP-1"
+    },
+    {
+      "freq": 1,
+      "topic": "DCAFS's responsiveness to supporting government"
+    },
+    {
+      "freq": 0,
+      "topic": "Govt's responsiveness / change of practice"
+    }
   ],
-  coordSuccess: [
-    {freq:2,topic:'Thematic meetings'},
-    {freq:2,topic:'Harmonization of projects'},
-    {freq:2,topic:'Engaging other institutions & Government'},
-    {freq:1,topic:'Information Pack/Briefs'},
-    {freq:1,topic:'Linkage with other Donor Groups'},
-    {freq:0,topic:'Database updates'},
-    {freq:0,topic:'Active participation of agencies'},
+  "coordSuccess": [
+    {
+      "freq": 2,
+      "topic": "Thematic meetings"
+    },
+    {
+      "freq": 2,
+      "topic": "Harmonization of projects"
+    },
+    {
+      "freq": 2,
+      "topic": "Engaging other institutions & Government"
+    },
+    {
+      "freq": 1,
+      "topic": "Information Pack/Briefs"
+    },
+    {
+      "freq": 1,
+      "topic": "Linkage with other Donor Groups"
+    },
+    {
+      "freq": 0,
+      "topic": "Database updates"
+    },
+    {
+      "freq": 0,
+      "topic": "Active participation of agencies"
+    }
   ],
-  coordImprove: [
-    {freq:3,topic:'Database updates and mapping'},
-    {freq:2,topic:"Thematic meeting's agenda"},
-    {freq:2,topic:'Active participation of all 20 agencies'},
-    {freq:1,topic:'Linkage with other donor groups'},
-    {freq:1,topic:'Harmonization of programs/projects'},
-    {freq:1,topic:'Widen engagements with institutions & govt.'},
-    {freq:0,topic:'Alignment of programs to MW2063 & MIP-1'},
-    {freq:0,topic:'Information pack/briefs'},
+  "coordImprove": [
+    {
+      "freq": 3,
+      "topic": "Database updates and mapping"
+    },
+    {
+      "freq": 2,
+      "topic": "Thematic meeting's agenda"
+    },
+    {
+      "freq": 2,
+      "topic": "Active participation of all 20 agencies"
+    },
+    {
+      "freq": 1,
+      "topic": "Linkage with other donor groups"
+    },
+    {
+      "freq": 1,
+      "topic": "Harmonization of programs/projects"
+    },
+    {
+      "freq": 1,
+      "topic": "Widen engagements with institutions & govt."
+    },
+    {
+      "freq": 0,
+      "topic": "Alignment of programs to MW2063 & MIP-1"
+    },
+    {
+      "freq": 0,
+      "topic": "Information pack/briefs"
+    }
   ],
-  pmuFunctions: [
-    'Monitor project execution',
-    'Track disbursement of funding',
-    'Monitor procurement pipeline',
-    'Facilitate problem-solving for implementation bottlenecks',
-    'Enhance synergy among projects',
-    'Consolidate investments and track sector-wide impact',
+  "pmuFunctions": [
+    "Monitor project execution",
+    "Track disbursement of funding",
+    "Monitor procurement pipeline",
+    "Facilitate problem-solving for implementation bottlenecks",
+    "Enhance synergy among projects",
+    "Consolidate investments and track sector-wide impact"
   ],
-  researchStations: [
-    {station:'Chitedze', focus:'Maize, beans, groundnuts, cassava', icon:'🌽'},
-    {station:'Bvumbwe', focus:'Livestock', icon:'🐄'},
-    {station:'Lunyangwa', focus:'Maize, roots, tubers', icon:'🥔'},
-    {station:'Lifuwu', focus:'Rice', icon:'🌾'},
-    {station:'Makoka', focus:'Horticulture', icon:'🥬'},
-  ],
+  "researchStations": [
+    {
+      "station": "Chitedze",
+      "focus": "Maize, beans, groundnuts, cassava",
+      "icon": "🌽"
+    },
+    {
+      "station": "Bvumbwe",
+      "focus": "Livestock",
+      "icon": "🐄"
+    },
+    {
+      "station": "Lunyangwa",
+      "focus": "Maize, roots, tubers",
+      "icon": "🥔"
+    },
+    {
+      "station": "Lifuwu",
+      "focus": "Rice",
+      "icon": "🌾"
+    },
+    {
+      "station": "Makoka",
+      "focus": "Horticulture",
+      "icon": "🥬"
+    }
+  ]
 };
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1221,12 +2112,7 @@ function buildTrends(filterValue = '5') {
         datalabels: { ...barDatalabels, formatter: v => '$' + v.toFixed(0) + 'M', color: '#1a2633', font: { weight: 'bold', size: 10 } }
       },
       scales: {
-        y: { 
-          beginAtZero: true, 
-          max: 3000, // Set max axis height to 3000
-          grid: { color: '#c8ccd1' }, 
-          ticks: { callback: v => '$' + v + 'M', color: AXIS_COLOR, font: { weight: '600' } } 
-        },
+        y: { beginAtZero: true, grid: { color: '#c8ccd1' }, ticks: { callback: v => '$' + v + 'M', color: AXIS_COLOR, font: { weight: '600' } } },
         x: { grid: { display: false }, ticks: { color: AXIS_COLOR, font: { weight: '600' } } }
       }
     }
