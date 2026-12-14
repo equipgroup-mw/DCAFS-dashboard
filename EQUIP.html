@@ -148,6 +148,10 @@
   }
   .badge-navy { background: var(--navy); color: #fff; }
   .badge-gold { background: var(--gold); color: #fff; }
+  .live-ok { background: #e3f1e6; color: #1d6b34; }
+  .live-off { background: #f1ebdc; color: #7a6a3d; }
+  .rep-btn { display:none; background: var(--navy); color:#fff; font-weight:700; font-size:.8rem; padding:9px 16px; border-radius:var(--radius-sm); margin-bottom:18px; }
+  .rep-note { display:none; background: var(--gold-lt); border:1px solid var(--gold); border-radius:var(--radius-sm); padding:12px 14px; font-size:.8rem; margin-bottom:18px; color: var(--grey-800); }
 
   /* main */
   #main {
@@ -329,6 +333,73 @@
     .stat-value { font-size: 1.3rem; }
     .card { padding: 14px 14px; }
   }
+  /* ── last-updated indicators ─────────────────────────── */
+  .asof-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; font-size:.72rem; color:var(--grey-800); background:var(--white); border:1px solid var(--grey-300); border-radius:var(--radius-sm); padding:7px 12px; margin:-6px 0 16px; }
+  .asof-bar b { color:var(--navy); }
+  .asof-dot, .fdot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; background:var(--grey-500); }
+  .asof-dot.fresh, .fdot.fresh { background:#2e8b57; }
+  .asof-dot.aging, .fdot.aging { background:#d9a21b; }
+  .asof-dot.stale, .fdot.stale { background:#b23a48; }
+  .fdot.baseline { background:transparent; border:2px solid var(--grey-500); width:9px; height:9px; box-sizing:border-box; }
+  .asof-pill { float:right; font-size:.64rem; font-weight:600; letter-spacing:.02em; text-transform:none; color:var(--grey-500); background:var(--grey-50); border:1px solid var(--grey-300); border-radius:20px; padding:2px 9px; white-space:nowrap; }
+  /* ── project explorer ────────────────────────────────── */
+  .pfbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  .pfbar select, .pfbar input { font:inherit; font-size:.78rem; padding:8px 10px; border:1px solid var(--grey-300); border-radius:var(--radius-sm); background:var(--white); color:var(--text); min-width:140px; }
+  .pfbar input { flex:1; min-width:190px; }
+  .pfbar button { font:inherit; font-size:.76rem; font-weight:700; padding:8px 14px; border-radius:var(--radius-sm); border:1px solid var(--navy); background:var(--white); color:var(--navy); cursor:pointer; }
+  .pfbar button.primary { background:var(--navy); color:#fff; }
+  .pcount { font-size:.74rem; color:var(--grey-500); margin-left:auto; }
+  .ptable-wrap { overflow-x:auto; }
+  #projTable th { cursor:pointer; white-space:nowrap; user-select:none; }
+  #projTable th.sorted::after { content:attr(data-dir); margin-left:4px; color:var(--gold-dk); }
+  #projTable tbody tr { cursor:pointer; }
+  #projTable tbody tr:hover { background:var(--grey-50); }
+  .pname { font-weight:600; color:var(--navy); min-width:230px; max-width:320px; font-size:.8rem; line-height:1.35; }
+  #projTable td { white-space:nowrap; font-size:.78rem; } #projTable td:first-child { white-space:normal; }
+  #projTable thead th, #projTable tbody td { padding:9px 10px; }
+  .pid { font-size:.68rem; color:var(--grey-500); font-weight:600; }
+  .stpill { font-size:.68rem; font-weight:700; padding:2px 9px; border-radius:20px; background:var(--navy-lt); color:var(--navy); white-space:nowrap; }
+  .stpill.Extended { background:var(--gold-lt); color:var(--gold-dk); }
+  .stpill.Completed { background:var(--grey-100); color:var(--grey-500); }
+  .stpill.Suspended { background:#f3dde1; color:#7e2138; }
+  .mbar { height:8px; background:var(--grey-100); border-radius:6px; min-width:70px; overflow:hidden; }
+  .mbar > i { display:block; height:100%; background:var(--navy); border-radius:6px; }
+  .mbar > i.over { background:#b23a48; }
+  .est { font-style:normal; display:inline-block; font-size:.62rem; font-weight:700; color:var(--gold-dk); border:1px solid var(--gold); border-radius:4px; padding:0 4px; margin-left:4px; }
+  .pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:12px; font-size:.76rem; }
+  .pager button { font:inherit; font-weight:700; padding:6px 12px; border-radius:var(--radius-sm); border:1px solid var(--grey-300); background:var(--white); cursor:pointer; }
+  .pager button:disabled { opacity:.4; cursor:default; }
+  .chip { display:inline-block; font-size:.7rem; font-weight:600; padding:3px 9px; border-radius:20px; background:var(--navy-lt); color:var(--navy); margin:0 4px 4px 0; }
+  .chip.gold { background:var(--gold-lt); color:var(--gold-dk); }
+  .tall-chart { position:relative; width:100%; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns:1fr; } }
+  .heat-wrap { overflow-x:auto; }
+  .heat { border-collapse:separate; border-spacing:2px; font-size:.7rem; }
+  .heat th { font-weight:700; color:var(--grey-800); padding:2px 4px; background:none; border:none; text-transform:none; letter-spacing:0; position:static; }
+  .heat th.col { writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; text-align:left; height:96px; }
+  .heat th.row { text-align:right; white-space:nowrap; padding-right:8px; }
+  .heat td { width:30px; height:26px; text-align:center; border-radius:4px; font-weight:700; border:none; padding:0; cursor:pointer; }
+  .heat td.zero { background:var(--grey-50); color:#c3cad3; cursor:default; }
+  /* ── project detail drawer ───────────────────────────── */
+  .drawer-mask { position:fixed; inset:0; background:rgba(9,26,43,.45); opacity:0; pointer-events:none; transition:opacity .2s; z-index:900; }
+  .drawer-mask.open { opacity:1; pointer-events:auto; }
+  .drawer { position:fixed; top:0; right:0; bottom:0; width:min(560px,100%); background:var(--white); z-index:901; transform:translateX(102%); transition:transform .25s ease; overflow-y:auto; box-shadow:-8px 0 30px rgba(0,0,0,.18); }
+  .drawer.open { transform:none; }
+  .drawer-hd { position:sticky; top:0; background:var(--navy); color:#fff; padding:18px 22px; z-index:2; }
+  .drawer-hd h2 { font-size:1.02rem; line-height:1.3; margin:6px 0 2px; }
+  .drawer-hd .x { position:absolute; top:12px; right:14px; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer; line-height:1; }
+  .drawer-bd { padding:18px 22px 40px; }
+  .dsec { margin-bottom:20px; }
+  .dsec h3 { font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--grey-500); margin-bottom:8px; }
+  .kv { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; }
+  .kv div span { display:block; font-size:.66rem; color:var(--grey-500); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .kv div b { font-size:.95rem; color:var(--navy); }
+  .dtext { font-size:.8rem; line-height:1.55; color:var(--grey-800); white-space:pre-line; background:var(--grey-50); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:8px; }
+  .dtext em { display:block; font-style:normal; font-size:.66rem; font-weight:700; color:var(--grey-500); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .tl { position:relative; height:12px; background:var(--grey-100); border-radius:8px; margin:8px 0 4px; }
+  .tl > i { position:absolute; left:0; top:0; bottom:0; background:var(--navy); border-radius:8px; }
+  .tl-l { display:flex; justify-content:space-between; font-size:.68rem; color:var(--grey-500); }
 </style>
 </head>
 <body>
@@ -381,6 +452,17 @@
         </div>
       </div>
       <div class="nav-section">
+        <div class="nav-label">Projects</div>
+        <div class="nav-item" data-page="projects" onclick="navigate(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+          Project Explorer
+        </div>
+        <div class="nav-item" data-page="insights" onclick="navigate(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="4" y2="10"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="13"/><line x1="22" y1="20" x2="22" y2="7"/></svg>
+          Project Insights
+        </div>
+      </div>
+      <div class="nav-section">
         <div class="nav-label">Value Chains</div>
         <div class="nav-item" data-page="valuechains" onclick="navigate(this)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -406,6 +488,13 @@
           Minister's Submissions
         </div>
       </div>
+      <div class="nav-section">
+        <div class="nav-label">Data Collection</div>
+        <div class="nav-item" data-page="reporting" onclick="navigate(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Partner Reporting
+        </div>
+      </div>
     </nav>
     <div class="sidebar-footer">Data: 2026 Annual Cycle</div>
   </aside>
@@ -420,6 +509,7 @@
     </div>
     <div class="topbar-right">
       <span id="badgePartners" class="badge badge-navy">16 Partners</span>
+      <span id="badgeLive" class="badge live-off">Offline snapshot</span>
       <span id="badgeFunding" class="badge badge-gold">US$ 303.22M</span>
     </div>
   </header>
@@ -428,32 +518,32 @@
   <main id="main">
 
     <!-- ── PAGE: OVERVIEW ──────────────────────────────────────── -->
-    <section id="page-overview" class="page active">
+    <section id="page-overview" class="page active" data-asof="live">
       <div class="page-hdr">
         <h1>DCAFS Overview</h1>
-        <p>Donor Committee on Agriculture and Food Security — Investment Snapshot, Malawi — updated November 2026</p>
+        <p>Donor Committee on Agriculture and Food Security — Investment Snapshot, Malawi — <span id="updatedAt">updated November 2026</span></p>
       </div>
 
       <div class="stat-grid">
         <div class="stat-tile navy">
           <div class="stat-label">Total Annual Funding</div>
-          <div class="stat-value">$303.22M</div>
+          <div class="stat-value" id="tileFunding">$303.22M</div>
           <div class="stat-sub">Current Cycle Commitment</div>
         </div>
         <div class="stat-tile navy">
           <div class="stat-label">Development Partners</div>
-          <div class="stat-value">16</div>
+          <div class="stat-value" id="tilePartners">16</div>
           <div class="stat-sub">Active organisations</div>
         </div>
         <div class="stat-tile navy">
           <div class="stat-label">Total Projects</div>
-          <div class="stat-value">74</div>
+          <div class="stat-value" id="tileProjects">74</div>
           <div class="stat-sub">Across all DPs (2026)</div>
         </div>
         <div class="stat-tile navy">
           <div class="stat-label">Disbursement Rate</div>
-          <div class="stat-value">73.19%</div>
-          <div class="stat-sub">Avg. across active projects</div>
+          <div class="stat-value" id="tileRate">73.19%</div>
+          <div class="stat-sub">Disbursed to date vs total budget</div>
         </div>
       </div>
 
@@ -484,7 +574,7 @@
     </section>
 
     <!-- ── PAGE: FUNDING TRENDS ──────────────────────────────────── -->
-    <section id="page-trends" class="page">
+    <section id="page-trends" class="page" data-asof="trends">
       <div class="page-hdr">
         <h1>Funding Trend Analysis</h1>
         <p>Historical view of multi-period commitments, annual commitments, disbursements, and project counts from FY 2015/16 to FY 2025/26.</p>
@@ -550,7 +640,7 @@
     </section>
 
     <!-- ── PAGE: GEO COVERAGE ──────────────────────────────────── -->
-    <section id="page-geo" class="page">
+    <section id="page-geo" class="page" data-asof="live">
       <div class="page-hdr">
         <h1>Geographical Coverage</h1>
         <p>Distribution of projects across districts and regions</p>
@@ -571,7 +661,7 @@
     </section>
 
     <!-- ── PAGE: DP PORTFOLIO ──────────────────────────────────── -->
-    <section id="page-portfolio" class="page">
+    <section id="page-portfolio" class="page" data-asof="live">
       <div class="page-hdr">
         <h1>Development Partner Portfolio</h1>
         <p>Ranked by total annual funding (highest to lowest)</p>
@@ -586,6 +676,7 @@
                 <th class="num">Annual Funding (USD)</th>
                 <th>Share of Total</th>
                 <th class="num">Projects</th>
+                <th>Last updated</th>
                 <th>Value Chain Coverage</th>
               </tr>
             </thead>
@@ -596,10 +687,11 @@
     </section>
 
     <!-- ── PAGE: BUDGET DISTRIBUTION ──────────────────────────── -->
-    <section id="page-budget" class="page">
+    <section id="page-budget" class="page" data-asof="live">
       <div class="page-hdr">
         <h1>Budget Distribution</h1>
         <p>Percentage allocation across MIP-1 Focus Areas</p>
+        <p id="budgetNote" style="display:none;margin-top:8px;font-weight:600;color:var(--gold-dk)"></p>
       </div>
       <div class="card full-width" style="margin-bottom:20px">
         <div class="card-title">MIP-1 <span>Focus Area Breakdown</span></div>
@@ -612,7 +704,7 @@
     </section>
 
     <!-- ── PAGE: VALUE CHAINS ──────────────────────────────────── -->
-    <section id="page-valuechains" class="page">
+    <section id="page-valuechains" class="page" data-asof="live">
       <div class="page-hdr">
         <h1>Value Chain Density</h1>
         <p>Commodity coverage ranked by supporting projects and donors</p>
@@ -651,7 +743,7 @@
     </section>
 
     <!-- ── PAGE: TOP-TIER OVERLAP ──────────────────────────────── -->
-    <section id="page-overlap" class="page">
+    <section id="page-overlap" class="page" data-asof="live">
       <div class="page-hdr">
         <h1>Top-Tier Overlap</h1>
         <p>Crops with the highest concentration of donor and project support</p>
@@ -688,7 +780,7 @@
     </section>
 
     <!-- ── PAGE: KEY POLICY ──────────────────────────────────────── -->
-    <section id="page-policy" class="page">
+    <section id="page-policy" class="page" data-asof="policy">
       <div class="page-hdr">
         <h1>Key Policy & Legislation Priorities</h1>
         <p>Matters to be prioritised in engaging the Government of Malawi</p>
@@ -714,7 +806,7 @@
     </section>
 
     <!-- ── PAGE: THEMATIC ─────────────────────────────────────── -->
-    <section id="page-thematic" class="page">
+    <section id="page-thematic" class="page" data-asof="thematic">
       <div class="page-hdr">
         <h1>Thematic Topics</h1>
         <p>Priority themes proceeding into 2026/2027</p>
@@ -748,7 +840,7 @@
     </section>
 
     <!-- ── PAGE: MINISTER'S SUBMISSIONS ────────────────────────── -->
-    <section id="page-institutional" class="page">
+    <section id="page-institutional" class="page" data-asof="institutional">
       <div class="page-hdr">
         <h1>Minister's Submissions</h1>
         <p>PMU Functions & Research Station Support — from the DCAFS Annual Retreat 2025/2026</p>
@@ -769,8 +861,91 @@
       </div>
     </section>
 
+    <!-- ── PAGE: PARTNER REPORTING ───────────────────────────── -->
+    <section id="page-reporting" class="page" data-asof="live">
+      <div class="page-hdr">
+        <h1>Partner Reporting</h1>
+        <p>Who has updated their projects, and what changed. Approved partner staff sign in to the partner portal to update their own projects; the Secretariat reviews each update before it appears on the dashboard.</p>
+      </div>
+      <div class="rep-note" id="repOffline">The live data feed is not connected yet, so reporting status is not available. Add the published CSV links in the LIVE settings at the bottom of this file.</div>
+      <a class="rep-btn" id="repFormLink" href="#" target="_blank" rel="noopener">Open the partner portal</a>
+      <div class="stat-grid">
+        <div class="stat-tile navy"><div class="stat-label">Updated by partners recently</div><div class="stat-value" id="repRecent">-</div><div class="stat-sub">Projects, last 90 days</div></div>
+        <div class="stat-tile navy"><div class="stat-label">Awaiting first partner update</div><div class="stat-value" id="repNever">-</div><div class="stat-sub">Still baseline data only</div></div>
+        <div class="stat-tile navy"><div class="stat-label">Data completeness</div><div class="stat-value" id="repComplete">-</div><div class="stat-sub">Key fields filled, average</div></div>
+        <div class="stat-tile navy"><div class="stat-label">Annual budgets to confirm</div><div class="stat-value" id="repEstimated">-</div><div class="stat-sub">Still Secretariat estimates</div></div>
+      </div>
+      <div class="card full-width" style="margin-bottom:20px">
+        <div class="card-title">Reporting status by <span>Development Partner</span></div>
+        <div class="dp-table-wrap"><table class="dp-table"><thead><tr>
+          <th>Development Partner</th><th class="num">Projects</th><th>Updated in last 90 days</th><th>Last partner update</th><th class="num">Completeness</th><th class="num">Open data flags</th>
+        </tr></thead><tbody id="repBody"></tbody></table></div>
+      </div>
+      <div class="card full-width">
+        <div class="card-title">Recent <span>partner updates</span></div>
+        <div id="repChanges"><p style="font-size:.82rem;color:var(--grey-500)">Connect the live feed to see updates here.</p></div>
+      </div>
+    </section>
+
+    <!-- ── PAGE: PROJECT EXPLORER ───────────────────────────── -->
+    <section id="page-projects" class="page" data-asof="live">
+      <div class="page-hdr">
+        <h1>Project Explorer</h1>
+        <p>Every project in the database: search, filter, sort, and open a project for its full detail.</p>
+      </div>
+      <div class="rep-note" id="projOffline">Showing the baseline project data loaded with this dashboard. Connect the live feed (LIVE settings at the bottom of the file) to see partner updates here.</div>
+      <div class="pfbar" data-pfbar></div>
+      <div class="stat-grid" id="projTiles"></div>
+      <div class="card full-width">
+        <div class="card-title">All <span>Projects</span></div>
+        <div class="ptable-wrap"><table class="dp-table" id="projTable"><thead><tr>
+          <th data-k="project_id">Project</th><th data-k="partner">Partner</th><th data-k="status">Status</th><th data-k="end">Period</th>
+          <th data-k="budget" class="num">Total budget</th><th data-k="annual" class="num">Annual budget</th><th data-k="pct">Disbursed</th>
+          <th data-k="vcn" class="num">Value chains</th><th data-k="dn" class="num">Districts</th><th data-k="last_update">Last updated</th>
+        </tr></thead><tbody id="projBody"></tbody></table></div>
+        <div class="pager"><span id="pgInfo"></span><button id="pgPrev">Previous</button><button id="pgNext">Next</button><button id="pgCsv" class="primary" style="background:var(--navy);color:#fff;border-color:var(--navy)">Download CSV</button></div>
+      </div>
+    </section>
+
+    <!-- ── PAGE: PROJECT INSIGHTS ───────────────────────────── -->
+    <section id="page-insights" class="page" data-asof="live">
+      <div class="page-hdr">
+        <h1>Project Insights</h1>
+        <p>How projects compare on timing, budget, disbursement, coverage and focus. Use the filters to narrow every chart; click a bar or a heat-map cell to open the matching projects.</p>
+      </div>
+      <div class="pfbar" data-pfbar></div>
+      <div class="card full-width" style="margin-bottom:20px">
+        <div class="card-title">Project <span>Timeline</span></div>
+        <p style="font-size:.76rem;color:var(--grey-800);margin-bottom:10px">Navy = time already elapsed, gold = time remaining. The dashed line is today. Click a bar to open the project.</p>
+        <div class="tall-chart" id="ganttBox"><canvas id="chartGantt"></canvas></div>
+      </div>
+      <div class="card full-width" style="margin-bottom:20px">
+        <div class="card-title">Largest projects: <span>budget disbursed to date</span></div>
+        <div class="tall-chart" id="spendBox"><canvas id="chartSpend"></canvas></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-title">Projects by <span>disbursement progress</span></div><div style="height:280px"><canvas id="chartBands"></canvas></div></div>
+        <div class="card"><div class="card-title">Projects by <span>total budget size</span></div><div style="height:280px"><canvas id="chartSize"></canvas></div></div>
+      </div>
+      <div class="card full-width" style="margin-bottom:20px">
+        <div class="card-title">MIP-1 focus area allocation <span>by partner (US$ M)</span></div>
+        <p style="font-size:.76rem;color:var(--grey-800);margin-bottom:10px" id="mipNote"></p>
+        <div class="tall-chart" id="mipBox"><canvas id="chartMip"></canvas></div>
+      </div>
+      <div class="card full-width" style="margin-bottom:20px">
+        <div class="card-title">Partner <span>x value chain</span> (number of projects)</div>
+        <div class="heat-wrap" id="heatPV"></div>
+      </div>
+      <div class="card full-width">
+        <div class="card-title">Value chain <span>x district</span> coverage (number of projects)</div>
+        <div class="heat-wrap" id="heatVD"></div>
+      </div>
+    </section>
+
   </main>
 </div>
+<div class="drawer-mask" id="drawerMask" onclick="closeProject()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════
@@ -1875,6 +2050,83 @@ Chart.defaults.color = AXIS_COLOR;
 Chart.defaults.plugins.legend.display = false;
 Chart.register(ChartDataLabels);
 
+/* ═══════════════════════════════════════════════════════════════
+   AUTOMATIC DATA-LABEL HEADROOM
+   Every linear value axis grows just enough that the biggest
+   data label fits inside the chart, whatever the data is. It
+   measures the real label text, the label offset and the chart
+   height, so nothing needs a hand-set max. (Set `max` on an axis
+   yourself and this is skipped for that axis.)
+═══════════════════════════════════════════════════════════════ */
+(function () {
+  Chart.defaults.plugins.datalabels.clamp = true;   // safety net: a label is never drawn outside the canvas
+  Chart.defaults.plugins.datalabels.clip = false;
+  const mctx = document.createElement('canvas').getContext('2d');
+  const fontStr = f => { f = f || {}; return (f.style || 'normal') + ' ' + (f.weight || 'normal') + ' ' + (f.size || 11) + 'px ' + (f.family || Chart.defaults.font.family); };
+
+  function labelNeed(chart, dl, ds, meta, i, v, vertical) {
+    let txt = v;
+    if (typeof dl.formatter === 'function') { try { txt = dl.formatter(v, { chart: chart, dataIndex: i, datasetIndex: meta.index, dataset: ds }); } catch (e) { txt = v; } }
+    txt = String(txt == null ? '' : txt);
+    const font = typeof dl.font === 'function' ? {} : dl.font;
+    mctx.font = fontStr(font);
+    const lines = txt.split('\n'), size = (font && font.size) || 11;
+    const w = Math.max.apply(null, lines.map(l => mctx.measureText(l).width));
+    return (vertical ? lines.length * size * 1.25 : w) + (Number(dl.offset) || 0) + 8;
+  }
+  function direction(dl, v, vertical) {
+    const a = typeof dl.align === 'function' ? 'end' : (dl.align === undefined ? 'center' : dl.align);
+    const an = typeof dl.anchor === 'function' ? 'end' : dl.anchor;
+    const pos = vertical ? 'top' : 'right', neg = vertical ? 'bottom' : 'left';
+    if (a === 'end') return (an === 'end' || an === undefined) ? (v >= 0 ? 1 : -1) : 0;
+    if (a === pos) return 1;
+    if (a === neg) return -1;
+    return 0;
+  }
+  function afterDataLimits(axis) {
+    const chart = axis.chart;
+    if (!chart || axis.type !== 'linear' || axis.options.max !== undefined) return;
+    const vertical = !axis.isHorizontal();
+    const metas = chart.getSortedVisibleDatasetMetas().filter(m => m.vScale === axis);
+    if (!metas.length) return;
+    // read the RAW option objects: Chart.js' resolved proxy would call formatter()/font() as scriptable options
+    const rawOpts = (chart.config.options && chart.config.options.plugins && chart.config.options.plugins.datalabels) || {};
+    const base = Object.assign({}, Chart.defaults.plugins.datalabels, rawOpts);
+    const ca = chart.chartArea;
+    const span = Math.max(120, ca ? (vertical ? ca.bottom - ca.top : ca.right - ca.left) : (vertical ? chart.height - 70 : chart.width - 170));
+    const min = axis.min, max = axis.max, stacked = !!axis.options.stacked;
+    let newMax = max, newMin = min;
+    const running = {};
+    metas.forEach(meta => {
+      const ds = chart.data.datasets[meta.index];
+      const dl = Object.assign({}, base, ds.datalabels || {});
+      meta.data.forEach((el, i) => {
+        const parsed = meta._parsed && meta._parsed[i]; if (!parsed) return;
+        let v = parsed[axis.axis]; if (Array.isArray(v)) v = v[v.length - 1];
+        if (typeof v !== 'number' || !isFinite(v)) return;
+        if (stacked) { running[i] = (running[i] || 0) + v; v = running[i]; }
+        if (dl.display === false) return;
+        const dir = direction(dl, v, vertical); if (!dir) return;
+        const need = Math.min(labelNeed(chart, dl, ds, meta, i, v, vertical) / span, 0.45);
+        if (dir > 0 && v > min) newMax = Math.max(newMax, min + (v - min) / (1 - need));
+        if (dir < 0 && v < max) newMin = Math.min(newMin, max - (max - v) / (1 - need));
+      });
+    });
+    axis.max = newMax; axis.min = newMin;
+  }
+  Chart.defaults.scales.linear.afterDataLimits = afterDataLimits;
+})();
+
+/* shared helpers (defined early because the first script builds tables before the later scripts load) */
+function daysSince(iso) { return iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86400000) : Infinity; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtD(iso) { if (!iso) return 'n/a'; const d = new Date(iso.length <= 10 ? iso + 'T12:00:00' : iso); return isNaN(d) ? iso : d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+function ago(iso) { const n = daysSince(iso); return !isFinite(n) ? '' : n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago'; }
+function ageClass(iso) { const n = daysSince(iso); return !isFinite(n) ? '' : n <= 30 ? 'fresh' : n <= 90 ? 'aging' : 'stale'; }
+
+
+
 const defaultDatalabels = { anchor: 'end', align: 'end', offset: 2, font: { weight: 'bold', size: 10 }, color: '#1a2633' };
 const barDatalabels = { ...defaultDatalabels, anchor: 'end', align: 'end', offset: 0 };
 const hBarDatalabels = { ...defaultDatalabels, anchor: 'end', align: 'end', offset: 2 };
@@ -1886,7 +2138,7 @@ const pageTitles = {
   overview:'Dashboard', trends:'Funding Trends', geo:'Geo Coverage',
   portfolio:'DP Portfolio', budget:'Budget Distribution',
   valuechains:'Value Chain Density', overlap:'Top-Tier Overlap',
-  policy:'Key Policy Priorities', thematic:'Thematic Topics', institutional:"Minister's Submissions"
+  policy:'Key Policy Priorities', thematic:'Thematic Topics', institutional:"Minister's Submissions", reporting:'Partner Reporting', projects:'Project Explorer', insights:'Project Insights'
 };
 
 function navigate(el) {
@@ -2026,7 +2278,7 @@ function buildOverview() {
       },
       scales: {
         x: { grid:{display:false}, ticks:{maxRotation:45, font:{size:9, weight:'600'}, color: AXIS_COLOR} },
-        y: { grid:{color:'#c8ccd1'}, max: yMaxFunding, ticks:{callback:v=>'$'+v+'M', color: AXIS_COLOR, font:{weight:'600'}} }
+        y: { grid:{color:'#c8ccd1'}, ticks:{callback:v=>'$'+v+'M', color: AXIS_COLOR, font:{weight:'600'}} }
       }
     }
   });
@@ -2049,7 +2301,7 @@ function buildOverview() {
       plugins: { datalabels: { ...barDatalabels, formatter: v => v, color: '#1a2633', font: { weight: 'bold', size: 12 } } },
       scales: { 
         x: { grid:{display:false}, ticks:{maxRotation:45, font:{size:9, weight:'600'}, color: AXIS_COLOR} }, 
-        y: { grid:{color:'#c8ccd1'}, max: yMaxProjects, ticks:{stepSize:1, color: AXIS_COLOR, font:{weight:'600'}} } 
+        y: { grid:{color:'#c8ccd1'}, ticks:{stepSize:1, color: AXIS_COLOR, font:{weight:'600'}} } 
       }
     }
   });
@@ -2193,10 +2445,11 @@ function buildPortfolio() {
     return `
       <tr>
         <td class="rank-cell"><span class="rank-num ${idx < 3 ? 'top3' : ''}">${idx + 1}</span></td>
-        <td class="name-cell">${p.name}</td>
+        <td class="name-cell">${esc(p.name)}</td>
         <td class="funding-cell num">$${p.funding.toFixed(2)}M</td>
         <td class="num" style="font-weight:600">${share}%</td>
         <td class="num" style="font-weight:600">${p.projects}</td>
+        <td style="white-space:nowrap" title="${p.partnerUpdated ? 'Partner-confirmed ' + p.partnerUpdated : 'Not yet confirmed by the partner'}">${p.updated ? '<span class="fdot ' + (p.partnerUpdated ? ageClass(p.partnerUpdated) : 'baseline') + '"></span>' + fmtD(p.updated) : '<span style="color:var(--grey-500)">Nov 2026</span>'}</td>
         <td class="chains-cell">
           <div class="pill-wrap">
             ${chainArr.map(c=>`<span class="pill navy">${c.trim()}</span>`).join('')}
@@ -2235,7 +2488,7 @@ function buildValueChains() {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { datalabels: { ...hBarDatalabels, formatter: v => v, color: '#1a2633', font: { weight: 'bold', size: 10 } } },
       scales: { 
-        x: { grid:{color:'#c8ccd1'}, max: maxProj + 2, ticks: {color: AXIS_COLOR, font:{weight:'600'}} }, 
+        x: { grid:{color:'#c8ccd1'}, ticks: {color: AXIS_COLOR, font:{weight:'600'}} }, 
         y: { grid:{display:false}, ticks:{font:{size:10, weight:'600'}, color: AXIS_COLOR} } 
       }
     }
@@ -2253,7 +2506,7 @@ function buildValueChains() {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { datalabels: { ...hBarDatalabels, formatter: v => v, color: '#1a2633', font: { weight: 'bold', size: 10 } } },
       scales: { 
-        x: { grid:{color:'#c8ccd1'}, max: maxDon + 2, ticks: {color: AXIS_COLOR, font:{weight:'600'}} }, 
+        x: { grid:{color:'#c8ccd1'}, ticks: {color: AXIS_COLOR, font:{weight:'600'}} }, 
         y: { grid:{display:false}, ticks:{font:{size:10, weight:'600'}, color: AXIS_COLOR} } 
       }
     }
@@ -2292,7 +2545,7 @@ function buildOverlap() {
       },
       scales: { 
         x: { grid:{display:false}, ticks: {color: AXIS_COLOR, font:{weight:'600'}} }, 
-        y: { grid:{color:'#c8ccd1'}, max: maxVal + 2, beginAtZero:true, ticks: {color: AXIS_COLOR, font:{weight:'600'}} } 
+        y: { grid:{color:'#c8ccd1'}, beginAtZero:true, ticks: {color: AXIS_COLOR, font:{weight:'600'}} } 
       }
     }
   });
@@ -2332,7 +2585,7 @@ function buildThematic() {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { datalabels: { ...hBarDatalabels, formatter: v => v, color: '#1a2633', font: { weight: 'bold', size: 10 } } },
       scales: { 
-        x: { grid:{color:'#c8ccd1'}, max: maxFreq + 1, ticks:{stepSize:1, color: AXIS_COLOR, font:{weight:'600'}} }, 
+        x: { grid:{color:'#c8ccd1'}, ticks:{stepSize:1, color: AXIS_COLOR, font:{weight:'600'}} }, 
         y: { grid:{display:false}, ticks:{font:{size:10, weight:'600'}, color: AXIS_COLOR} } 
       }
     }
@@ -2417,6 +2670,458 @@ window.addEventListener('resize', () => {
   if (window.chartThematic && typeof window.chartThematic.destroy === 'function') window.chartThematic.destroy();
   buildThematic();
 });
+</script>
+<script>
+const FEED_BASELINE_CSV = "project_id,partner,project_name,project_type,status,start,end,budget_current,annual_budget,disb_2526,disb_cum,proj_2627,private_invest,funding_sources,impl_partners,beneficiaries,objectives,indicators,results,interventions,annual_results,value_chains,vc_other,vc_stage,extension,districts,mip25_1,mip25_2,mip25_3,mip25_4,mip25_5,mip25_6,mip25_7,mip26_1,mip26_2,mip26_3,mip26_4,mip26_5,mip26_6,mip26_7,last_update,last_partner_update,completeness,annual_budget_estimated,flag_count\nAFDB-001,AfDB,SVTP2,,Active,2023-01-01,2029-12-31,50,10,0,0,0,,\"AfDB,OPEC,\",Mo A,,,Increased land developed for irrigation.,None. At tendering stage,Irrigation main canal construction.,Project disbursement is expected to commence in the 2025/26 year,,,,,\"Nsanje, Chikwawa\",,,,,,,,,0,,,,,,2026-12-13,,92,Yes,2\nAFDB-002,AfDB,Enhancing agricultural productivity through improved water management,,Active,2026-01-01,2030-12-31,14.46,2.892,0,0,0,,AfDB/FAO/IFAD/UNOPS,MoA,,,Irrigation infrastructure rehabilitation and watershed management,None- Project under preparation,\"Irrigation infrastructure rehabilitation, Catchment Management, Nutrition and WASH\",\"The project includes other sectors like water, lands and trade\",\"Beans, Maize\",,,Yes,\"Thyolo, Phalombe\",,,,,,,,0,0,,,,,,2026-12-13,,100,Yes,1\nAFDB-003,AfDB,Africa Disaster Risk Financing Programme Phase II,,Active,2025-01-01,2028-12-31,22,4.4,0,0,3,,AfDB,DoDMA,,,1) Strengthened preparedness and responsiveness capacities of Malawi in case of a drought disaster; 2) Enhanced ability of Malawi to finance DRM activities and response,\"Improved crop insurance cover, preparedness and response\",,,,,,,Nationwide / all districts,,,,,,,,3,,,,,,,2026-12-13,,92,Yes,2\nAGRA-001,AGRA,Youth Enterprenuership for the Future of Food and Agriculture (YEFFA),,Active,2024-01-01,2029-12-31,17.5,3.5,0.441,,7.81,,MasterCard Foundation,1. Farmers Union of Malawi (FUM) /// 2. Farm Radio Trust (FRT) /// 3. National Youth Council of Malawi (NYCOM) /// 4. Rural Market Development Trust (RUMARK) /// 5. Tradeline Corporation Group Ltd (TLC) /// 6. Malawi Agricultural and Industry Investment Corporation (MAIIC) /// 7. Lilongwe University of Agriculture and Natural Resources (LUANAR),,,\"Number of Farmer Reach\n \nNumber of Youth Reach\n\nNumber of Youth in work\",,\"\u2022        Promote climate smart agricultural practices among smallholder farmers,\n\u2022        Strengthening the last mile delivery systems of agricultural inputs\n\u2022        Facilitate market access of the promoted value chains\n\u2022        Facilitate access to financial services\n\u2022        Provision of Business incubation program and BDS\n\u2022        Youth training in entrepreneurship skills, mindset change, soft skills and advocacy\",\"Number of Youth Reached \t281,684 (Male 119,081; Female 162,603)\nNumber of Youth in work 6,235 (Male 651;\tFemale 5,582)\",\"Soybeans, Groundnuts, Maize\",,,Yes,\"Kasungu, Lilongwe, Dowa, Zomba, Salima, Mangochi, Dedza, Mchinji, Nkhotakota, Ntchisi, Ntcheu, Machinga, Balaka\",,,,,,,,,,,,,,,2026-12-13,,92,Yes,1\nAGRA-002,AGRA,Malawi Agriculture Cluster Initiative,,Active,2025-01-01,2028-12-31,3.6,0.72,,,,,Norwegian Ministry of Foreign Affairs,TBD,,,\"Number of policy platforms institutionalized\nFunctional cluster-level coordination mechanism\nNumber of partners investing in the Ag. Ecosystem\nValue ($) of investments into target investment\nNumber of formal commercial arrangements between SHFs/FOs and off-takers established or operational\nNumber of smallholders accessing mechanization or digital extension services through cluster partnerships\",,,Development of  Cluster Development Framework                                                                     Development of Commodity Compact - Soyabeans,\"Soybeans, Groundnuts\",,,Yes,\"Kasungu, Lilongwe\",,,,,,,,,,,,,,,2026-12-13,,77,Yes,1\nAGRA-003,AGRA,REGAIN Program,,Active,2025-01-01,2030-12-31,10.8,2.16,0,0,,,Green Climate Fund,TBD,,,,,,,\"Soybeans, Groundnuts\",,,Yes,\"Kasungu, Rumphi, Mchinji, Nkhotakota\",,,,,,,,,,,,,,,2026-12-13,,92,Yes,1\nEUD-001,European Union (EU),Tsogolo la Thanzi (TSOLATA) Phase II: Upscaling Home Grown School Meals Programme,,Active,2023-01-01,2026-12-31,29.59,5.918,5,0,,,,\"WFP, selected NGOs\",,,\"Improve the nutrition and the education of school children primary and pre-primary boys and girls, and the food security and economic opportunities for smallholder farmers in the same communities of Malawi\",,,,,,,,\"Mzimba, Zomba, Rumphi, Nkhata Bay, Nsanje, Phalombe, Chikwawa\",29.59,,,,,,,,,,,,,,2026-12-13,,77,Yes,2\nEUD-002,European Union (EU),UCHI-Agriculture Commercialisation Project,,Active,2024-01-01,2029-12-31,28.51,5.702,2.3,2.3,5.7,,,UNDP,,,\"Technical and business capacities of FOs and SMEs enhanced, FOs and SMEs market access and value addition enhanced, Financial access for FOs and SMEs empowred, Enabling environment strengthened and ICT-based market oriented services developped\",,,,\"Soybeans, Rice, Aquaculture, Banana, Apiculture/Beekeeping\",,,,\"Mzimba, Kasungu, Nkhata Bay, Salima, Thyolo, Karonga, Nkhotakota, Mulanje, Chitipa, Chiradzulu\",28.51,,,,,,,5.7,,,,,,,2026-12-13,,92,Yes,1\nEUD-003,European Union (EU),Kulima Access to Finance,,Active,2021-01-01,2029-12-31,14,2.8,0.5,12.5,0.5,,,EIB,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-001,FAO,Technical Assistance under the South-South Cooperation (SSC) with the People`s Republic of China in Support of the Agriculture Sector Wide Approach (ASWAp) in Malawi: Phase II,,Active,2023-09-30,2026-10-06,1.3735,0.275,0.4071,1.3735,,,China,Malawi Government- Department of Agricultural Research Services (DARS),,,,,\"Project activities heavily focused on research, trials, and dissemination of new species/varieties. Again, project activities explicitly include training staff and farmers on the maintenance and operation of agricultural machinery and tools.\",,,,,Yes,\"Mzimba, Salima, Thyolo\",,,,,,,,,,,,,0.4,0.031,2026-12-13,,85,Yes,3\nFAO-002,FAO,Ecosystems-based Adaptation for resilient Watersheds and Communities in Malawi (EbAM),,Active,2024-07-23,2030-07-22,42.8082,8.562,0,4.6305,,,GCF - Green Climate Fund,District Councils,,,,,Implement\u00a0Farmer Field Schools (FFS)\u00a0and support the availability of adapted genetic material and community nurseries. Establish and operationalize an integrated value chain and financial ecosystem to commercialize EbA (Ecosystem-based Adaptation) produce. Establish participatory governance and build capacity for community-led EbA (Ecosystem-based Adaptation) planning and implementation at catchment level.,,,,,Yes,\"Zomba, Rumphi, Nkhata Bay, Nsanje, Thyolo, Karonga, Mangochi, Dedza, Chitipa, Neno, Mwanza\",,,,,,,,6.2,,,,3.5,4.2,,2026-12-13,,85,Yes,2\nFAO-003,FAO,Improving Capacity and Technical Support towards Anchor Mega Farms,,Active,2024-07-01,2026-06-30,0.3,0.06,0.0944,0.3,,,FAO,Department of Megafarm,,,,,\"Support to mega farmers and  \"\"Anchor Mega Farms\"\" in varius agricultural practices\",,,,,,Nationwide / all districts,,,,,,,,,,0.033,,,,,2026-12-13,,85,Yes,3\nFAO-004,FAO,Accelerating employment creation and social protection through integrated agriculture value chain development,,Active,2024-10-31,2026-10-31,0.4692,0.094,0,0.4692,,,UNDP Administered Donor Joint Trust Fund,\"Government of Malawi (Ministry of Agriculture, Irrigation and Water Development)\",,,,,Conduct assessments and organize workshops to improve linkages and referrals between social protection programmes and the agrifood system.,,,,,Yes,Nationwide / all districts,,,,,,,,,,,,0.306,,,2026-12-13,,85,Yes,3\nFAO-005,FAO,\"AFR100 - access to funding and technical assistance for forest and smallholder farm producers and enterprises to accelerate restoration-based value added innovation, with focus on Africa\",,Active,2023-01-01,2030-12-31,4.4836,0.897,0,4.1727,,,Germany,District Councils,,,,,\"Activities include outplanting of various seedlings including\u00a0fruit and forestry, establishing woodlots, and implementing assisted natural regeneration. Identify and prioritize promising value chains, provide technical backstopping for business incubation, facilitate formalization of cooperatives, and organize pitch sessions and investment forums.\",,,,,Yes,\"Mangochi, Ntcheu\",,,,,,,,0.957,,,,0.743,,,2026-12-13,,85,Yes,2\nFAO-006,FAO,Supporting El Ni\u00f1o affected farming communities in the southern region of Malawi through emergency agriculture-based interventions to enhance food production and safeguard lives and livelihoods of the affected population.,,Active,2025-03-31,2026-03-30,0.5,0.1,0.3715,0.5,,,Japan,District Councils,,,,,\"Diversifying crops through the distribution of maize, bean, and tomato seed.\",,,,,Yes,Nsanje,,,,,,,,,,,0.345,,,,2026-12-13,,85,Yes,3\nFAO-007,FAO,Fostering Digital Villages through innovative advisory and profitable market services in Africa,,Active,2024-02-15,2026-06-30,0.2749,0.055,0,0.2749,,,Multilateral: Belgium; Sweden; Norway; Netherlands; Multilateral,Malawi Government,,,,,\"create an interactive web-based system to connect farmers, suppliers, and off-takers.\",,,,,,\"Mzimba, Kasungu\",,,,,,,,,,,,0.0183,,,2026-12-13,,85,Yes,3\nFAO-008,FAO,Strengthening Capacity of Small-Scale Aquatic Food Producers for School Food and Nutrition,,Active,2024-02-01,2026-12-31,0.4206,0.084,0,0.3931,,,Multilateral: Belgium; Sweden; Norway; Netherlands; Multilateral,Malawi Government,,,,,\"Introduce and promote the use of aquatic foods (fish) in school feeding programs, including construction of fish drying racks and nutrition education.\",,,,,Yes,\"Salima, Mangochi\",,,,,,,,0.041,,,,,,,2026-12-13,,85,Yes,2\nFAO-009,FAO,Support towards the operationalization of the SADC Regional Agriculture Policy -STOSAR,,Active,2024-11-22,2028-11-21,0.1433,0.029,0.1433,0.1433,,,European Union,\"MoAIWD (DARS, DAPS, DAES, DAHLD)\",,,,,\"A large project focused on regional policy, data systems (NAMIS), pest/disease management, and food security. Further, the project focuses on  conducting awareness campaigns and trainings on the production and utilization of underutilized and indigenous crops and biofortified crops.\",,,,,Yes,Nationwide / all districts,,,,,,,,0.026,,,,,0.0794,,2026-12-13,,85,Yes,2\nFAO-010,FAO,Addressing challenges to adolescent girls: empowerment through sexual and reproductive health and rights (ACE),,Active,2025-04-30,2028-12-31,0.7019,0.14,0.7019,0.7019,,,UN Population Fund (UNFPA),MoAIWD and District Council,,,,,\"Train extension workers, lead farmers, and HSAs in the\u00a0Junior Farmer Field and Life Schools (JFFLS) methodology.\",,,,,Yes,Mchinji,,,,,,,,,,,,,0.103,,2026-12-13,,85,Yes,2\nFAO-011,FAO,Facilitating the implementation of land reforms and land laws through enhancing strategic access to agricultural land for the vulnerable and at-risk groups,,Active,2025-12-29,2027-12-31,0.2,0.04,0.2,0.2,,,FAO,Ministry of Lands and District Councils,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-012,FAO,Technical Support and National Capacity Strengthening for the implementation of Ecosystems-based Adaptation project for resilient Watersheds and Communities Project in Malawi,,Active,2024-09-26,2026-08-31,0.5,0.1,0,0.5,,,FAO,Ministry of Natural Resources and DLRC,,,,,,,,,,,\"Zomba, Rumphi, Nkhata Bay, Nsanje, Thyolo, Karonga, Mangochi, Dedza, Chitipa, Neno, Mwanza\",,,,,,,,,,,,,,,2026-12-13,,85,Yes,3\nFAO-013,FAO,Transforming landscapes and livelihoods: A cross-sector approach to accelerate restoration of Malawi (FSP),,Active,2021-09-10,2027-11-30,6.3505,1.27,1.2687,6.3505,,,GEF (FAO),Ministry of Natural Resources and District Councils,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-014,FAO,\"Monitoring, Evaluation and Learning Framework for Ecosystem-Based Adaptation in Forests and Agriculture (MELBA Malawi)\",,Active,2026-01-01,2029-12-31,3.9215,0.784,1.0533,3.9215,,,Normay,Ministry of Natural Resources and District Councils,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-015,FAO,Strengthening One Health Disease Surveillance and Response in Southern Africa: A Strategy Against Climate-Driven Disease Outbreaks,,Active,2023-11-01,2026-04-30,0.2714,0.054,0.2714,0.2714,,,WHO,MoAIWD/DAHLD,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,4\nFAO-016,FAO,\"Technical Assistance to the Government of Malawi: Investment Planning, global investment forums and strengthening evidence-based policy decisions\",,Active,2026-05-12,2027-10-30,0.4,0.08,0.4,0.4,,,FAO,MoAIWD/DAPS,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-017,FAO,Building Evidence on FVC Impacts,,Active,2024-05-01,2027-12-31,0.1441,0.029,0.1441,0.1441,,,Multilateral: Belgium; Sweden; Norway; Netherlands; Multilateral,MoAIWD,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-018,FAO,\"Food - Accountability, Rights and Empowerment: Strengthening Mechanisms to enhance national implementation of the Right to Food (FARE)\",,Active,2025-04-01,2027-12-31,0.1209,0.024,0.1209,0.1209,,,Germany,MoAIWD,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-019,FAO,Promotion of One Country One Priority Product (OCOP) Initiative through the FAO-China South-South Cooperation Programme (SSC),,Active,2025-05-29,2027-11-29,0.1461,0.029,0.1461,0.1461,,,China,MoAIWD,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFAO-020,FAO,One Health Knowledge Nexus: generating knowledge and evidence for decision-makers and practitioners,,Active,2024-06-01,2027-03-31,0.1264,0.025,0,0.1264,,,United Kingdom,MoAIWD/DAHLD,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,Yes,3\nFCDO-001,FCDO,Malawi Trade and Investment Programme - Malawi Value Chain Component,,Active,2020-05-08,2028-12-31,9,1.8,2.6,3.7,4.1,,FCDO,Adam Smith International,,,\"Increased productivity and quality of production in high value export sectors.\n \n Sustained acceleration in inclusive economic growth\",\"289 commercial farms and smallholders have implemented productivity and quality enhancing initiatives as well as increased land area and responded to climate related risk.\n \n 5 Research and Learning products have been developed.\n \n 13 initiatives have beendesigned and implemented to improve access to productivity and/or quality enhancing techniques and technologies.\",Promotion of high-value export value chains; Mango and Macadamia. Focus is on improving productivity and quality through good agronomic practices and provision of irrigation equipment.,\"1. Aggregate increase in income (GBP) among the smallholders/employees/workers in macadamia and mango. \n \n 2. Increased volume of exports (mT) in the selected macadamia and mango (402mT).\n \n 3. Increased value (GBP) of additional foreign and domestic investments in the macadamia and mango ($165,547)\",\"Macadamia, Mangoes\",,,No,,1.5,1.5,,1.5,1.5,1.5,1.5,,,,,,,,2026-12-13,,92,Yes,2\nFCDO-002,FCDO,Malawi Trade and Investment Programme - TradeMark Africa Component,,Active,2020-05-08,2026-03-31,21.4,4.28,2.1,7.9,3.5,,FCDO,TradeMark Africa,,,\"Reducing the time and cost of trade.\n \n Increased volume of exports in high-value export value chains.\",\"1. Processes completed for MBS to attain international accreditation with SADCAS.\n 2. Provided Technical Assistance to DARS for strengthening its capacity for phytosanitary controls.\n 3. Short-term training sessions provided in various ISO standards, including ISO 17020, ISO 17021, ISO 17065, to both MBS and DARS.\n 3. 15 MBS laboratory staff trained in Chemical Analysis and Method Verification in order to create a critical mass of staff with requisite technical know-how. \n 4. Procured 2 key equipment for MBS. A High-Performance Liquid Chromatography (HPLC) for biochemistry & analytical chemistry tests.\n 5. MCCCI Single Digital Portal developed and launched for online certificates of origin.\n 6. Needs assessment for Malawi Transport Observatory conducted with Ministry of Transport.\",\"Implementing trade facilitation and competitiveness initiatives aimed at reducing barriers to trade and bringing down trade related costs. The programme is focused on enhancing Malawi\u2019s export potential particularly in three value chains that MTIP is focusing on (macadamia, mangoes, and mining).\",Reduction of time and cost of trade in selected value chains (evaluation to be done at the end of the year for specifics).,\"Macadamia, Mangoes\",,,No,,,,,,,,,,,,,,,,2026-12-13,,92,Yes,3\nFCDO-003,FCDO,Building resilience and Adapting to Climate Change (BRACC) - NGO consortium,,Active,2019-01-01,2027-04-28,,,,,4,,FCDO,Self-Help Africa,,,\"Local level resilience initiatves including flood protection works, rehabilitating irrigation schemes, crop inputs\",,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,54,No,2\nFCDO-004,FCDO,Building resilience and Adapting to Climate Change (BRACC) Policy work IFPRI,,Active,2019-01-01,2027-04-28,,,,,0.27,,FCDO,IFPI,,,Policy work on ag and climate,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,54,No,2\nFCDO-005,FCDO,Building resilience and Adapting to Climate Change (BRACC) WFP food aid and disaster prep,,Active,2019-01-01,2027-04-28,,,,,5.3,,FCDO,WFP,,,\"Food Aid (imported maize, CSB+, cash)\",,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,54,No,2\nGDC-001,GDC (Embassy; KfW & GIZ),Financial Inclusion for Agri-Based Enterprises (Fin4Ag) (3.5Mil Euro Budget),,Active,2026-03-01,2026-08-28,3.5,0.7,0,0,0.5,,BMZ,\"GIZ, KfW, MoIBTT, SMEDI, MoA Department of Fisheries and Partner Financial Insititutions, RBM, BAM, MAMN, MAIIC,  MUSSCO, others TBD\",,,The financial literacy and access of farms and agri-based enterprises in rural areas to inclusive and responsive financial services/products adapted to viable VC business models is sustainably improved.,Project just started and is not reporting stage,\"Piloting and launch of new and adapted inclusive agricultural finance products for youth, women, persons with disabilities. \nAdaptation of knowledge projects and roll out of financial literacy trainings for smallholder farmers and agri-businesses, with trainers from partner financial institutions for sustainability(trained in previous AgFin project now phased out.  \nIntegration of knowledge projects in partner structures e.g RBM, BAM, MAMN, SMEDICO and others. \nPost Training agri-business linkages of farmers and SMEs with partner financial institutions to access and utilize adapted financial products and services, linkages with other partners for scale up of project outputs.\",\"Piloting and launch of new and adapted inclusive agricultural finance products for youth, women, persons with disabilities. \nAdaptation of knowledge projects and roll out of financial literacy trainings for smallholder farmers and agri-businesses, with trainers from partner financial institutions for sustainability (trained in previous AgFin project (phased out Feb 28 2026).  \nIntegration of knowledge projects in partner structures e.g RBM, BAM, MAMN, SMEDICO and others. \nPost Training agri-business linkages of farmers and SMEs with partner financial institutions to access and utilize adapted financial products and services, linkages with other partners for scale up of project outputs.\",\"Soybeans, Groundnuts, Rice, Aquaculture\",,,,Nationwide / all districts,,,,,,,,,,,,,,,2026-12-13,,100,Yes,2\nGDC-002,GDC (Embassy; KfW & GIZ),Promotion of agricultural finance for agri-based enterprises in rural areas (AgFin) 6.5Mil Euro Budget),,Active,2020-01-01,2026-02-28,6.5,1.3,1.1,6.5,,,BMZ,\"GIZ, KfW, MoIBTT, SMEDI, MoA Department of Fisheries and Partner Financial Insititutions, RBM, BAM, MAMN, MAIIC,  MUSSCO, others TBD\",,,The access of farms and agri-based enterprises in rural areas to financial services adapted to their business models is sustainably improved.,Final project to be shared TBD,\"Piloting and launch of new and tailormade agricultural finance products. \nCompletion of ToTs with partner financial institutions for sustainability, financial literacy trainings for smallholder farmers and agri-businesses rolled out & embeded in partner structures.\nPost training agri-business linkages with partner financial institutions for farmers and SMEs. \nEstablished linkages for scale up of project outputs (knowledge products and financial products integrated in partner portfolios).\",\"Piloting and launch of new and tailormade agricultural finance products. \nCompletion of ToTs with partner financial institutions for sustainability, financial literacy trainings for smallholder farmers and agri-businesses rolled out & embeded in partner structures.\nPost training agri-business linkages with partner financial institutions for farmers and SMEs. \nEstablished linkages for scale up of project outputs (knowledge products and financial products integrated in partner portfolios).\",\"Soybeans, Groundnuts, Rice, Aquaculture\",,,Yes,Nationwide / all districts,1.625,1.625,,1.625,,,1.625,,,,,,,,2026-12-13,,92,Yes,2\nGDC-003,GDC (Embassy; KfW & GIZ),Sustainable Aquatic Foods (SAF) (part of a German funded global programme),,Active,2024-01-01,2028-02-28,3.88,0.776,0.6,0,,,BMZ,\"GIZ, MoTI\n(at operational level DoF, MoNRCC)\",,,Increase farmers' income and employment; Reduce food insecurity,,`,,\"Aquaculture, Fish\",,,Yes,\"Mzimba, Kasungu, Lilongwe, Dowa, Zomba, Rumphi, Nkhata Bay, Salima, Thyolo, Dedza, Mchinji, Phalombe, Blantyre, Ntchisi, Mulanje, Chiradzulu, Neno, Mwanza\",,,,,,,,1,,0.1,,,,,2026-12-13,,92,Yes,1\nGDC-004,GDC (Embassy; KfW & GIZ),Employment promotion for women for the green transformation in Africa (WE4D),,Active,2024-01-01,2027-12-28,5.5,1.1,0.74,0,,,\"BMZ, EU, Norad\",\"GIZ, MoTI\",,,\"The employment and economic situation of women, especially in companies that are driving the green transformation, has improved.\",,,,\"Soybeans, Aquaculture\",,,Yes,Nationwide / all districts,,,,,,,,,,,,,,,2026-12-13,,92,Yes,1\nGDC-005,GDC (Embassy; KfW & GIZ),Transformation of Agri-Food-Systems (STEP-UP!),,Active,2025-04-01,2027-03-28,2.3,0.46,0.8,1.1,,,BMZ,GIZ,,,The governance of state institutions at district and national level for the sustainable and inclusive transformation of food systems in Malawi has improved.,FS Coordination structures set up and operational,\"Setting up of FS steering structures, operationalization of the FS steering committee and tcechnical workings at national level, support to the development and operationalization of district level implementation plans, capacity building, gender focus in FS, evidence generation, promotion of healthy diets as FS outcome\",District Level FS steering committees established in all 3 project districts. FS district implementation plans developed,,,,Yes,\"Mzimba, Dedza, Chikwawa, Nationwide / all districts\",,,,,,,,,,,,,,,2026-12-13,,85,Yes,2\nGDC-006,GDC (Embassy; KfW & GIZ),More Income and Employment in Rural Areas (MIERA III),,Active,2025-02-01,2028-01-28,8,1.6,,0.735,,,BMZ,\"GIZ, MoIBTT\",,,\"The competitiveness of Malawian micro, small and medium-sized enterprises in the agriculture, tourism and sustainable building materials sectors has been strengthened in terms of growth, jobs, climate resilience and opportunities for green transformation.\",,,\"Interventions with various partners towards Capacity Building & Training aimed improving quality of services(Business service providers & Small and Medium Enterprises, Instituntional strengthening  and community development for income increase and employment in the Agriculture sector\",,,,No,Nationwide / all districts,,,,,,,,,,,,,,,2026-12-13,,77,Yes,2\nGDC-007,GDC (Embassy; KfW & GIZ),MIERA III - Growth Accelelator Malawi (previously known as MICF- Malawi Investment Challenge Fund),,Active,2018-01-01,2028-12-31,10,2,,0.466,,,BMZ,\"KfW, GIZ Fin4Ag, UNDP\",,,Access to finances to private sector companied across sectors resulting to increased income and employment,,,\"Launch of new cohort, technical assistance and mentorship of businesses\",\"Soybeans, Groundnuts, Rice, Maize, Banana, Poultry/Chicken, Fruits, Fish, Sunflower, Cocoa, Mushroom\",,,No,\"Kasungu, Dowa, Salima, Nkhotakota, Blantyre\",,,,,,,,,,,,,,,2026-12-13,,85,Yes,1\nGDC-008,GDC (Embassy; KfW & GIZ),MIERA IV - Green Economic Facility Transition (GETF),,Active,2023-01-01,2028-12-31,6,1.2,,0.234,,,BMZ,\"KfW, GIZ Fin4Ag, UNDP\",,,Access to finances  to businesses active in delivering green economy resulting in increased income and employment while also improving green solutions,,,\"Technical assistance, achievement of milestones which included acquisition of planned assets\",Forestry,,,No,\"Mzimba, Lilongwe, Salima, Karonga, Blantyre\",,,,,,,,,,,,,,,2026-12-13,,85,Yes,1\nGDC-009,GDC (Embassy; KfW & GIZ),Multisectoral Nutrition Programme including ECD,,Active,2015-01-01,2026-12-31,44.5,8.9,,,,,BMZ,\"KfW, UNICEF,DN\",,,\"Enhancing dietary diversity for women and young children by promoting sustainable, community-driven solutions\",,,Adoption of the care groups in districts communities,\"Livestock, Fruits, Vegetables\",,,Yes,\"Lilongwe, Dowa, Nsanje, Phalombe, Blantyre\",,,,,,,,,,,,,,,2026-12-13,,77,Yes,1\nIFAD-001,IFAD,SAPP II - Sustainable Agriculture Production Program Funding,,Active,2024-01-01,2031-12-31,58.9,11.78,2.7,10.5,,,IFAD,\"MoA  through PMU (DAES, DARS)\",,,\"(1) Number of beneficiaries reporting increase in income by at least 25%; \n(2)  Percentage increase of level of commercialisation\n(3)  60% of targeted women repport minimum dietary diversification ; \n(4) 50% of targeted households reporting an average yield increase \n(5)  Households reporting adoption of new/improved inputs, technologies or practices\",,\"1. Promotion of Good Agricultural Practices (GAPs)\n2. Promotion of agricultural commercialization through Farmer Challnge Fund\n3. Promotion of climate resilient production practices\",TBD,Livestock,,,Yes,\"Mzimba, Lilongwe, Dowa, Balaka\",,,,,,,,,,,,,,,2026-12-13,,92,Yes,1\nIFAD-002,IFAD,\"PRIDE - Programme for Rural Irrigation Development of GEF, ASAP, ASAP+\",,Active,2016-01-01,2030-12-31,125.9,25.18,17.09,70.42,19.1,,IFAD,\"MoA through PCO, Department of Irrigation\",,,\"(1)Reduction in child malnutrition, measured by incidence of wasting (RIMS level III). \n(2) Smallholder households supported in coping with the effects of climate change measured by the number of households applying climate-smart agricultural practices\n (3) Smallholder farmers with increased income of 3 fold (rainfed only) and 8 fold (irrigation/rainfed). \n(4) Smallholder farmers reporting decreased incidence of hunger periods, measured by number of meals per day and by increased dietary diversity \n(5) Farmers report yield increase (>20% above baseline) from improved rainfed agricultural production\n(6) Households reporting improved access to land, forests, water or water bodies for production purposes\n(7) Incremental hectares of crops in irrigated land throughout seasons\",\"1. 3,264 households increase production by 20%\n2.  4,941 households adopt climate smart agricultral technologies\n3.  20,644  women reprot minimum dietary diversity\",\"1. Increase water availability and efficiency\n2. Promote access to finance and irrigation innovations through the Malawi Innovation Challnege Fund (MICF)\n3. Promote water govrnance through empowerment of wauter users associations (WUAs).\n4. Promote GAPs\n5. Promote sustainable management of resources\",\"1.  TBD\n2.  20,979 supported to cope with climate change\n3.  8,395 reporting increased income of threefold and more\n4. 10,602 households reporting decreased incidence of hunger\n5.  17,932 farmers reporting yield increase\n6.  13,827 households reporting improved access to land, forests and water resources\n7.  6,967 incremental hectares under irrigation\",\"Soybeans, Groundnuts, Rice, Beans, Maize, Banana, Potatoes, Cassava, Sesame, Tomatoes, Onions\",,,Yes,\"Dowa, Zomba, Rumphi, Nkhata Bay, Karonga, Phalombe, Chitipa, Machinga, Chiradzulu\",,,,,,,,,,,,,,,2026-12-13,,100,Yes,1\nIFAD-003,IFAD,FARMSE - Financial Access to Rural Markets Smallholder and Enterprise,,Active,2018-01-01,2030-12-31,102,20.4,5.4,49.3,,,IFAD,MoFEA through PMU,,,\"(1) Number of households attaining food security, \n(2) Percentage of participating households with increase properties and assets, \n(3) Supported rural enterprises reporting an increase in profit, \n(4) Households reporting adoption of environmentally sustainable and climate-resilient technologies and practices\n(5) Number of women reporting improved empowerment index at project level.\n(6) Number of persons/households reporting using rural financial services\n(7) Persons with new jobs/employment opportunities\",\"1. 524,655 rural households with improved and sustainable financial services\n2. 12,996 rural households with new job opportunities\n3. 167,902 rural enterprises reporting incerased profit\",\"1. Promote access to financial services\n2. Promote linkages to formal and informalfinancial service providers\",\"1. 494,681 households attained food security\n\n2.  68% of households report increase in assets\n\n\n3. 387,485 rural enterprises report increase in profit\n\n4.   390,825 households report adoption of environmentallly sustainable and climate resilient praactices\n5. 423,885 women reporting improved empowerment\n6.  569,009 persons reporting using financiancal services\n\n\n7.  61,948 new jobs created\",,,,Yes,Nationwide / all districts,,,,,,,,,,,,,,,2026-12-13,,85,Yes,2\nIFAD-004,IFAD,TRADE - Transforming Agriculture through Diversification and Entreprenurship,,Active,2020-01-01,2026-12-31,125.35,25.07,5,18.3,,,\"IFAD, OFID\",Ministry of Local Government Unity and Culture through TRADE PMU,,,\"(1) Smallholders producers income level increase\n(2) Number of small holder producers with improved access to markets \n(3) Women reporting minimum dietary diversity (MDDW) \n(4) Households reporting an increase in production\n(5) Households reporting adoption of environmentally sustainable and climate-resilient technologies and practices\",,\"1. 100% increase in production of targeted comodities.\n2. 80% increase in income of targeted households.\n3. 100,000 households with Improved access to markets.\n4. 62,300 households with increased production.\",\"1.  58% of households report increase in income\n2.   68,530 producers report improved access to markets and processing facilities\n\n3.  17,907 women reporting attainement of minimum dietary diversity\n\n4.   8,330 producers report increase in production\n5.  68,915 households reporting adoption of environmentally sustainable and climate-resilient technologies and practices\",\"Soybeans, Groundnuts, Livestock, Potatoes, Honey, Sunflower\",,,Yes,\"Kasungu, Lilongwe, Rumphi, Nkhata Bay, Thyolo, Karonga, Dedza, Mchinji, Blantyre, Ntchisi, Chitipa\",,,,,,,,,0,,,,,,2026-12-13,,92,Yes,1\nIRISH-001,Irish Aid,\"Enhancing Member Livelihoods through an Aligned, Self-sustaining Enterprise\",,Active,2021-01-01,2026-12-31,7.88,1.576,3.15,4.82,1.14,,Co funded with RNE,NASFAM,,,\"Increased income for participating households\n  \n  % food secure participating households\",,Support smallholder farmers agribusinesses,,\"Soybeans, Groundnuts, Rice, Maize, Chili\",,,Yes,\"Mzimba, Kasungu, Lilongwe, Dowa, Zomba, Rumphi, Thyolo, Karonga, Mangochi, Mchinji, Phalombe, Nkhotakota, Ntchisi, Mulanje, Ntcheu, Machinga, Balaka\",6,,,,1.88,,,0.8,,,,0.3,,,2026-12-13,,100,Yes,1\nIRISH-002,Irish Aid,Market-led Transformation of the Root and Tuber Crops Subsector in Malawi (RTC-MARKET),,Active,2023-01-01,2026-12-31,8.4,1.68,2.1,3.85,2.28,,,CIP,,,\"Increased food and nutrition security\n  \n  Increased incomes of participating households\",,Commercalization of roots and tuber crops,,\"Potatoes, Cassava, Sweet potato\",,,Yes,\"Mzimba, Kasungu, Lilongwe, Dowa, Zomba, Nkhata Bay, Nsanje, Salima, Mangochi, Dedza, Mchinji, Blantyre, Ntchisi, Mulanje, Ntcheu\",2.8,,,,2.8,2.8,,0.53,,,,0.53,0.53,,2026-12-13,,92,Yes,1\nIRISH-003,Irish Aid,Growth Poles Project,,Active,2023-01-01,2029-12-31,9.45,1.89,1.61,3.9,2.28,,,Palladium,,,Increased income,,\"Private sector engangement, resilience building, soil and water conservation\",,,,,No,Nationwide / all districts,6.3,,,,3.15,,,1.5,,,,0.5,,,2026-12-13,,85,Yes,2\nIRISH-004,Irish Aid,Commercializing Agriculture for Industrial Growth,,Active,2022-01-01,2027-12-31,2.63,0.526,0.96,1.82,0.57,,,Tradeline Ltd,,,Improved market access,,\"Business services, value chain development and farm enterprise development\",,\"Soybeans, Groundnuts, Sesame, Chili\",,,Yes,\"Mzimba, Kasungu, Rumphi, Salima, Ntchisi\",1,0.63,,,1,,,0.5,0.8,,,,,,2026-12-13,,92,Yes,1\nIRISH-005,Irish Aid,Sustainable Management of Landscapes (SAMALA),,Active,2022-01-01,2027-12-31,3.4,0.68,1.39,1.39,0.74,,Co funding with Flanders,Total Land Care,,,Increased land under sustainable agriculture,,Climate smart agriculture,,,,,Yes,\"Mzimba, Kasungu, Dowa, Ntchisi\",3.4,,,,,,,0.65,,,,,,,2026-12-13,,92,Yes,2\nIRISH-006,Irish Aid,Green Economic Transition Facility (GETF),,Active,2022-01-01,2026-12-31,6.64,1.328,4.56,4.56,0,,,UNDP,,,Improved access to clean cooking energy,,Support altenative energy sources to minimize deforestration,,,,,No,\"Lilongwe, Zomba, Blantyre\",6.64,,,,,,,2,,,,,,,2026-12-13,,85,Yes,2\nIRISH-007,Irish Aid,Malawi Agri-food System Programme,,Active,2024-01-01,2029-12-31,3.7,0.74,0.13,0.13,0.8,,,SFSI,,,\"Improved food safety\n Improved food system coordination\",,Food safety and enterprise development,,,,,No,Nationwide / all districts,3.7,,,,,,,0.7,,,,,,,2026-12-13,,85,Yes,2\nIRISH-008,Irish Aid,\"Building Resilient, Inclusive and Sustainable Food Systems in Malawi: A Learning Agenda on Private Sector Engagement\",,Active,2024-01-01,2029-12-31,1.82,0.364,0,0,0.47,,,IFPRI,,,Food system research,,Research on commercialization done by Ireland's support,,,,,No,Nationwide / all districts,,,,,,1.82,,,,,,,0.45,,2026-12-13,,85,Yes,2\nIRISH-009,Irish Aid,New Project on Climate Action (under design),,Active,2025-01-01,2026-12-31,0,,0,0,1.71,,TBC,TBC,,,Mitigation and adaptation focus,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,77,No,2\nJICA-001,Japan/JICA,Project for Promotion of Rice Production and Marketing,,Active,2024-01-01,2029-12-31,3.6,0.72,0.43,0.46,0.88,,JICA,\"Government - Department of Crop Development, Ministry of Agriculture\",,,,,,,Rice,,,,\"Dedza, Nkhotakota\",0.3,,0.05,,0.05,,0.03,0.88,,,,,,,2026-12-13,,100,Yes,1\nJICA-002,Japan/JICA,Improvement of Agricultural Finances of Households by Promoting Eco-san Fertilizer in the Rural areas of Mzimba District,,Active,2026-01-01,2029-12-31,0.7,0.14,0,0,,,JICA,\"Government - Department of extension, Ministry of Agriculture\",,,The income of the farmers targeted by the project is increased.,,,,,,,,Mzimba,,,,0.12,,,,,,,,,,,2026-12-13,,85,Yes,2\nRNE-001,RNE,NASFAM - Enhancing Member Livilihood through an aligned Self sustaining enterprise,,Active,2021-01-01,2026-12-31,5.9,1.18,1.3,4.5,,,\"Norway, Embassy of Ireland\",NASFAM,,,,,\"Productive alliance Support, irrigation and markets\",,\"Soybeans, Groundnuts, Rice, Maize, Chili\",,,,\"Mzimba, Kasungu, Lilongwe, Dowa, Zomba, Rumphi, Nkhata Bay, Karonga, Mangochi, Dedza, Mchinji, Phalombe, Nkhotakota, Ntchisi, Mulanje, Ntcheu, Machinga, Chiradzulu, Balaka\",4.6,,,,,,,1.06,,,,,,,2026-12-13,,92,Yes,1\nRNE-002,RNE,Malawi Agricultural Cluster Initiative,,Active,2024-01-01,2028-12-31,3.9,0.78,1,0.8,,,Norway,AGRA,,,,,\"Cluster facilitation, supporting SMEs aggregation and development\",,\"Soybeans, Groundnuts\",,,Yes,\"Kasungu, Lilongwe\",,,,,1,,,,,,,1,,,2026-12-13,,92,Yes,1\nRNE-003,RNE,\"Catalyzing Agricultural Transfromation through energy-smart solutions, digital innovations, women`s empowerment and leveraging the GETF Instruments\",,Active,2025-01-01,2030-12-31,8.9,1.78,,,,,\"Ireland, KfW, Flanders (all have separate windows)\",UNDP,,,Agriculture and energy nexus: catalyzing enery-smart solutions for the productive use into the agriculture sector,,\"Energy-smart solutions for the agriculture sector, business development and innovations\",,,,,,Nationwide / all districts,8.9,,,,,,,2.9,,,,,,,2026-12-13,,69,Yes,2\nUNDP-001,UNDP,Ulimi ndi Chilengwedwe m\u2019Malawi (UCHI),,Active,2024-09-01,2029-09-28,1.5,0.3,0.5,,,,UNDP,UNDP,,,\"Technical and business capacities of FOs and SMEs enhanced, FOs and SMEs market access and value addition enhanced, Financial access for FOs and SMEs empowred, Enabling environment strengthened and ICT-based market oriented services developped\",An assessment of poterntial farmer groups has been conducted to inform the selection of the final 160 to 200 FOs/SMEs that the project will support,,,\"Soybeans, Rice, Aquaculture, Banana, Apiculture/Beekeeping\",,,Yes,\"Mzimba, Kasungu, Nkhata Bay, Salima, Thyolo, Karonga, Nkhotakota, Mulanje, Chitipa, Chiradzulu\",,,,,0.5,,,,,,,0.5,,,2026-12-13,,85,Yes,1\nUNICEF-001,UNICEF,Ulimi ndi Chilengwedwe m\u2019Malawi (UCHI),,Active,2024-09-10,2029-09-09,11.8,2.36,0,0,0,,European Union,MoA,,,\"Average individual minimum dietary diversity scores among women of childbearing age (15-49 years), infant and young children 6\n- 23 months, and adolescent girls.\",,,,\"Soybeans, Rice, Banana, Apiculture/Beekeeping\",,,Yes,\"Mzimba, Kasungu, Nkhata Bay, Salima, Thyolo, Karonga, Nkhotakota, Mulanje, Chitipa, Chiradzulu\",3.4,,,,,,,3.4,,,,,,,2026-12-13,,100,Yes,1\nUNICEF-002,UNICEF,Multi-sectoral Nutrition Programme,,Active,2025-01-01,2026-12-31,3.8,0.76,0,0,0,,KFW,\"Farmers Union\n\nThe Hunger Project\",,,Percentage of children 6-59 months who are stunted,,,,\"Livestock, Fruits, Vegetables\",,,Yes,\"Lilongwe, Dowa, Nsanje, Phalombe, Blantyre\",3.8,,,,,,,,,,,,,,2026-12-13,,100,Yes,1\nUNW-001,UN-Women,Joint programme on Accelerating Employment Creation and Social Protection Through Integrated Agriculture Value Chain Development,,Active,2024-01-01,2026-12-31,0.225,0.045,0.225,0.225,,,Global Accelerator - Sustainable Development Goals Fund,UN Women,,,\"1. Policies and guidelines on social protection, decent jobs, skills development and agriculture commercialization reviewed, costed, gender responsive and implemented in an integrated and inclusive manner to enhance job creation opportunities.  2.1)\tCapacity of MDAs, private sector, employers\u2019 organizations, workers organisations, CSO, Women led, and Youth led movements strengthened to collectively promote job creation and social protection extension\",\"The National Agriculture Policy was validated and launched in December 2024. 2. The GmBS innintiative supported creation of more than 120 direct jobs in Agriculture with 48 households of 120 that attended the training reporting to have started new businesses using the knowledge and skills gained as part of diversification of farming business and to complement rain fed agriculture business necessary for income generation through out the year.  During monitoring visits, participants also reported to have started changing their mindset towards redistribution and reduction of unpaid care work and other socio norms necessary for women and girls\u2019 participation in economic opportunities, and improved households power dynamics as men, women and children are working together in Agribusiness family businesses with some improvements at cooperative level as well. Participants from Cooperatives that are also FFS like Ynula cooperative in Balaka reported that the GmBS complements well FFS Approach.\",\"UN Women supported the development and validation on the National Agriculture Policy financially and technically. It also contributed to the 2024-2025 priorities and plan for Agriculture commercialization pillar to be gender responsive. This took place at the consultation workshop organized by the National Planning Commission under MIP1.   UN Women also  capacitated 130 farmers as agriculture entrepreneurs/agripreneurs, Agriculture Extension officers and Gender officers from 4 districts and cooperatives on integration of gender in business management to make more money. They were equiped with practical business management skills, financial know-how and an understanding of the socio-economic impact of gender dynamics in business. Participants, both women and men,  benefited from the business development and empowerment aspects of the Gender makes Business Sense (GmBS) course- a Gender Transformative Approach Agribussines Training programme.\",,\"Horticulture, Legumes\",,,Yes,\"Mzimba, Dowa\",,,,,,,,0.23,,,,,,,2026-12-13,,92,Yes,1\nUSEMB-001,US Embassy (USDA),Tiwoloka,,Active,2024-09-23,2029-09-30,27.85,5.57,8.903,8.903,0.1161,,USDA,CARE consortium Lead and FAWEMA&WATER AID as sub-grantees,,,\"Percent of students who, by the end of two grades of primary schooling, demonstrate that they can read and understand the meaning of grade level text\",\"Promoted local food production to support school feeding program through the establishment and strengthening of 106 school gardens. The project also facilitated capacity building for 7,103 farmers from communities surrounding beneficiary schools and enhanced community participation in the implementation and sustainability of school feeding systems.(Home Grown School Feeding -HGSF)\",\"promote sustainable agriculture through establishment of school gardens, provide support to community food production, nutrition-sensitive agriculture, and facilitate farmer capacity building through the FFBS approach,\",0.428,\"Soybeans, Groundnuts, Maize, Livestock, Pigeon Peas, Cowpeas, Moringa\",,,Yes,\"Kasungu, Lilongwe, Thyolo, Mulanje, Ntcheu, Chiradzulu\",0.3332,,,,,,,0.1161,,,,,,,2026-12-13,,100,Yes,1\nUSEMB-002,US Embassy (USDA),Lean Season Response - 2025/26,,Active,,,17.5,3.5,,,,,USDA,WFP,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,46,Yes,4\nUSEMB-003,US Embassy (USDA),\"FEWSNET - provides timely, accurate, evidence-based information and analysis on acute food insecurity\",,Active,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2026-12-13,,15,No,3\nWB-001,World Bank (WB),Shire Valley Transformation Project (SVTP -II),,Active,2022-01-01,2028-12-31,134,26.8,71.71,94.85,9.1,,World Bank,Government (MoIWD),,,Growing share of agricultural commodities other than tobacco; increased share of population above the national poverty line; reduce food insecurity,,,,,,,Yes,\"Nsanje, Chikwawa\",8,67,20,9,0,20,10,,,,,,,1.67,2026-12-13,,92,Yes,2\nWB-002,World Bank (WB),Malawi Food Systems Resilient Project (MFSRP - AGCOM 2.0),,Active,2023-01-01,2029-12-31,330.2,66.04,60.8,98,58,,World Bank,\"Government (MoIWD, MoITT)\",,,Increased commercialisation of agricultural value chain products,,,,,,,Yes,\"Mzimba, Kasungu, Lilongwe, Dowa, Zomba, Rumphi, Nkhata Bay, Nsanje, Salima, Thyolo, Karonga, Mangochi, Dedza, Mchinji, Phalombe, Nkhotakota, Blantyre, Ntchisi, Mulanje, Chitipa, Ntcheu, Chikwawa, Machinga, Balaka, Neno, Mwanza, Likoma\",,91,88.4,0,54,56.6,30.2,,,,,,,,2026-12-13,,92,Yes,2\nWB-003,World Bank (WB),Malawi Watershed Services Improvement Project (MWASIP),,Active,2020-01-01,2026-12-31,157,31.4,14.23,81.23,16,,World Bank,Government (MoIWD),,,Increase adoption of sustainable landscape management practices and improve watershed services in targeted watersheds,,,,\"Rice, Maize, Livestock, Apiculture/Beekeeping, Poultry/Chicken, Horticulture\",,,Yes,\"Zomba, Mangochi, Blantyre, Ntcheu, Machinga, Balaka, Neno\",,58.5,,8,,12.5,,,,,,,,,2026-12-13,,100,Yes,1\nWFP-001,WFP,Support to Home-Grown School Feeding in Chikwawa District to increase resilience and food security,,Active,2025-01-01,2027-12-28,3.14,0.628,1.46,1.46,3.14,,Italian Agency for Development Cooperation (AICS),\"Government (Ministry of Education,  Ministry of Agriculture and District Agriculture Office) and  Save the Children Italy\",,,\"Change in enrolment (percentage) in targeted schools, Change in graduation rate in targeted primary schools, Percentage of targeted smallholder farmers reporting increased production of nutritious crops\",\"Outcome 1: Access to Nutritious and Diversified School Meals \nDuring the reporting period, the project made significant progress towards improving inclusive access to nutritious and diversified school meals for primary school learners. Through the Home-Grown School Feeding (HGSF) model, the intervention continued to reduce short-term hunger and contribute to improved school attendance and retention, particularly among vulnerable children and girls. \nA total of 29,666 learners (14,818 girls and 14,848 boys) received daily hot meals across 24 supported schools, significantly exceeding the initial target of 20,855 learners. Meals consistently met minimum dietary diversity standards, combining staples, legumes and vegetables in line with the multi-mix approach. This ensured that meals contributed at least 30% of the daily energy and micronutrient requirements, supporting improved concentration, participation, and overall learning readiness. Beyond service delivery, the programme strengthened the functionality and sustainability of local food systems by operationalising the HGSF grants model. Schools were empowered to procure food locally through district-led mechanisms, creating reliable demand for smallholder farmers while ensuring continuity of school feeding without disruption. \nOutcome 2: Increased agricultural production, productivity and market access for smallholder farmers \nDuring the reporting period, the project made strong progress in strengthening agricultural production systems, improving market access, and enhancing the resilience of smallholder farmers, particularly women. The intervention successfully transitioned from initial setup to scaled implementation, with a rapid expansion in beneficiary reach and increasing integration between production, markets, and school feeding demand. \nA total of 15,624 beneficiaries (83.8% of target) were registered, including a significant proportion of women (64%) and female-headed households. This scale-up reflects strong community engagement and demand for programme activities. The project contributed to improving farmer productivity through the promotion of climate-smart agriculture, access to inputs, and capacity-building interventions, while simultaneously strengthening structured market linkages with schools through the HGSF model.cThe integration of production, financial inclusion, and market access is beginning to demonstrate early outcomes in terms of increased production capacity, improved income opportunities, and strengthened resilience to climate shocks.\",\"Activity 1.1.1 Provision of diversified and nutritious school meals; Activity 1.1.2: Facilitate linkages between smallholder farmers, particularly women farmers, and participating schools via decentralised tendering processes; Activity 1.2.1: Use school feeding as a platform to increase awareness on health and nutrition; Activity 2.1.1 Promote access to diversified and resilient agricultural inputs to enhance crop diversification, including drought-tolerant, nutritious, and high-value crops such as orange-fleshed sweet potatoes, beans, cassava, and sorghum; Activity 2.1.2 Support the development, rehabilitation and management of small-scale, efficient individual and collective irrigation systems, including solar-powered irrigation systems, to increase irrigated land, enable all-year round production to meet the market demands, and protect the agricultural sector from decreasing water resources and weather variability; Activity 2.1.3 Conduct trainings for farmers ensuring women\u2019s participation on sustainable agricultural practices; Activity 2.1.4 Promote climate-smart and conservation agriculture practices among farmers through innovative approaches; Activity 2.1.5 Promote natural resources management through integrated catchment management (ICM); Activity 2.2.1 Strengthening of farmer-based organisations, developing leadership skills among women within these organisations, to enhance their bargaining power, reduce transition costs and improve access to markets; Activity 2.2.2 Training and capacity building of farmer organisations on financial literacy, business development services, and market analysis to help farmers, especially women farmers, manage their operations more effectively; Activity 2.2.3 Facilitate Microfinance and Credit Access: Facilitate access to microloans and credit tailored to the needs of smallholder farmers, especially women and youth; Activity 2.2.4 Facilitate linkages between farmers, prioritise women-led farmer groups, and buyers, including schools implementing feeding programmes, to ensure a steady market for their produce;\n Activity 2.2.5 Promote post-harvest loss management and use of improved storage structures like hermetic bags to protect grains against losses through pests, moisture, and mould; \nActivity 2.2.6 Promote inclusion in decision-making processes related to farmer organisation supply for the home-grown school feeding programme.\",\"To ensure primary school boys and girls have access to healthy, diversified diets, supporting school attendance and learning outcomes, while enhancing food security and promoting resilient, sustainable agri-food systems that link nutrition and health.\",\"Groundnuts, Rice, Beans, Maize, Livestock, Potatoes, Cassava, Pigeon Peas, Cowpeas, Sorghum, Sweet potato, Millet\",,,Yes,Chikwawa,,,,,1.46,,,,,,,3.14,,,2026-12-13,,100,Yes,1\nWFP-002,WFP,Scaling up Anticipatory Action for Food Security,,Active,2024-01-01,2028-12-28,1.0833,0.217,0.4469,2,0.3803,,NORAD,\"Government ( DoDMA, DWR, DCCMS, MoA, PRSP, District Council)\",,,\"Enhanced capacity of national and sub-national institutions to implement anticipatory actions\n\nFood security, livelihoods and lives of at-risk populations in the target countries are protected from predictable extreme weather events\",\"\u2022Food Consumption Score\u2013Nutrition (FCS N) showed significant gains in vitamin A and protein intake among targeted households, with daily vitamin A consumption rising from 50% to 89%.\n\u2022The proportion of targeted households able to meet essential needs (ECMEN) rose from 19% at baseline to 48% at midline, demonstrating a stronger improvement.\n\u2022Climate Resilience Capacity Scores improved across anticipatory, adaptive, absorptive, and transformative dimensions, with notable gains in transformative capacity (63% \u2192 74% high capacity).\n\u2022Acceptable Food Consumption Scores (FCS) among households increased from 72% at baseline to 91% at endline, while borderline consumption declined sharply.\n\u2022Reduced Coping Strategy Index (rCSI) scores fell dramatically, (17.5 \u2192 6.8), showing reduced reliance on harmful coping mechanisms.\n\u2022Improved DCCMS forecasting capacity, timeliness, leadtime and accurancy.\n\u2022 Improved capacity of District disaster management structures in implementation of AA.\",\"\u2022Activation of Anticipatory Action: Provision of agricultural inputs, multipurpose cash transfers, extension services, and climate advisories to enable households to prepare and respond proactively to forecasted shocks.\n\u2022Strengthening drought monitoring systems: Facilitation of system and capacity development within the DCCMS to enhance real time drought monitoring and modelling capabilities.\n\u2022Seasonal and downscaled forecasting: Support to DCCMS in the generation and dissemination of seasonal forecasts and localized downscaled climate information to improve decision making at community and district levels.\n\u2022Capacity building for disaster committees: Strengthening the District Disaster Risk Management Committees (DDRMC) in Anticipatory Action approaches and dissemination of the National Anticipatory Action Framework (NAAF), in collaboration with DoDMA.\n\u2022Hydrological monitoring enhancement: Support to the Department of Water Resources (DWR) in conducting hydrological monitoring station assessments, rehabilitation, and development to improve water resource management and drought preparedness.\n\u2022Training of gauge readers: Facilitation of technical training for gauge readers to strengthen data collection and reporting accuracy in hydrological monitoring systems.\n\u2022Development of triggers and thresholds: Collaborative work with DCCMS to establish scientifically grounded triggers and thresholds for Anticipatory Action activation, ensuring timely and evidence based decision making.\",\"\u2022Institutional capacity strengthened: National and sub national institutions demonstrates enhanced ability to implement Anticipatory Action in response to extreme weather events. This to include improved technical expertise, operational readiness, and coordination mechanisms for proactive disaster risk management.\n\u2022Food and nutrition security improved: Vulnerable populations experience measurable gains in food and nutrition security through timely access to climate information, agricultural inputs, and financial resources. Reduced immediate consumption gaps and supported dietary adequacy.\n\u2022Livelihoods and assets protected: Households productive assets safeguarded and income streams against predictable drought impacts. Access to anticipatory support enabled informed decision making, reduced reliance on negative coping strategies, and strengthened long term resilience.\",\"Maize, Sorghum\",,,Yes,\"Zomba, Nsanje, Mangochi, Phalombe, Machinga\",,,,1.1878,,,,,,,1,,,,2026-12-13,,100,Yes,2\nWFP-003,WFP,\"Value Chains and Market Systems Development for Cowpea, sesame and sorghum\",,Active,2024-01-01,2027-12-28,0.4,0.08,0.14,1,1.4,,WFP Multilateral Allocation Committee(MAC)- WFP HQ,\"Ministry of Agriculture, Ministry of Local Government, Ministry of Trade, FAO\",,,\"Increased productivity, commercialization and resilience of smallholder farmers; improved market access; increased participation of women and youth in agricultural value chains\",\"1. Increased participation of farmers in commercial value chains.\n2. Improved aggregation and collective marketing among farmer organizations.\n3. Increased market access through linkages with traders, processors, institutional buyers and school feeding programmes.\n4. Increased adoption of climate-smart production practices.\nImproved household resilience through diversified income sources and market participation.\n5. Enhanced role of women and youth in agricultural enterprises.\nStrengthened food systems governance and coordination mechanisms.\",\"1. Strengthen farmer organizations and cooperatives for aggregation, governance and business management.\n2. Promote climate-resilient production technologies and climate-smart agriculture practices.\n3. Support access to quality seed and productive inputs for priority value chains.\n4. Facilitate irrigation development and year-round production.\n5. Strengthen market systems through buyer-seller linkages and structured marketing arrangements.\n6. Promote post-harvest handling, storage and quality management.\n7. Facilitate financial inclusion and access to credit through savings groups and financial institutions.\n8. Support digital innovations including traceability systems, market information and farmer databases.\n9. Strengthen national institutions supporting commercialization including MBS, ADMARC, NFRA and other market actors.\n10. Promote value addition and agro-processing opportunities for farmer organizations.\",Strengthened farmer organizations; enhanced aggregation and structured marketing; increased adoption of climate-smart agriculture practices; improved linkages between producers and institutional and private-sector markets; improved access to irrigation and productive assets,\"Maize, Sesame, Cowpeas, Sorghum\",,,Yes,\"Zomba, Nsanje, Phalombe, Chikwawa\",,,,,,,,,,,,,,,2026-12-13,,100,Yes,2";
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT-LEVEL VIEWS + LAST-UPDATED INDICATORS
+═══════════════════════════════════════════════════════════════ */
+const ASOF_STATIC = {   // pages that are not driven by the live feed: edit the date/source text here
+  trends:        { date: 'November 2026', source: 'DCAFS database, Overall Funding and Projects' },
+  policy:        { date: 'DCAFS Annual Retreat 2025/26', source: 'Retreat submissions' },
+  thematic:      { date: 'DCAFS Annual Retreat 2025/26', source: 'Retreat submissions' },
+  institutional: { date: 'DCAFS Annual Retreat 2025/26', source: "Minister's submissions" }
+};
+const ASOF = { mode: 'snapshot', data: '', partner: '', loaded: null };
+function stampAsOf() {
+  document.querySelectorAll('section.page').forEach(sec => {
+    const key = sec.dataset.asof; if (!key) return;
+    let cls = '', html = '', pill = '';
+    if (key === 'live') {
+      if (ASOF.mode === 'snapshot') { html = '<span class="asof-dot"></span>Built-in snapshot, <b>November 2026</b>. Live feed not connected.'; pill = 'Snapshot, Nov 2026'; }
+      else {
+        cls = ageClass(ASOF.data);
+        const label = ASOF.mode === 'baseline' ? 'Baseline data' : ASOF.mode === 'saved' ? 'Saved copy of live data' : 'Live data';
+        html = '<span class="asof-dot ' + cls + '"></span>' + label + ' last updated <b>' + fmtD(ASOF.data) + '</b> (' + ago(ASOF.data) + ')'
+          + ' &middot; Last partner-confirmed update: <b>' + (ASOF.partner ? fmtD(ASOF.partner) : 'none yet') + '</b>'
+          + ' &middot; Dashboard loaded ' + (ASOF.loaded ? ASOF.loaded.toTimeString().slice(0, 5) : '');
+        pill = 'Updated ' + fmtD(ASOF.data);
+      }
+    } else if (ASOF_STATIC[key]) {
+      html = '<span class="asof-dot"></span>Static data. Source date: <b>' + esc(ASOF_STATIC[key].date) + '</b> &middot; ' + esc(ASOF_STATIC[key].source);
+      pill = ASOF_STATIC[key].date.replace('DCAFS Annual ', '');
+    }
+    let bar = sec.querySelector('.asof-bar');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'asof-bar'; const h = sec.querySelector('.page-hdr'); if (h) h.after(bar); }
+    bar.innerHTML = html;
+    sec.querySelectorAll('.card-title').forEach(t => {
+      let p = t.querySelector(':scope > .asof-pill');
+      if (!p) { p = document.createElement('span'); p.className = 'asof-pill'; t.prepend(p); }
+      p.textContent = pill; p.title = 'When the data behind this panel was last updated';
+    });
+  });
+  const chip = document.getElementById('badgeLive');
+  if (chip && ASOF.data && (ASOF.mode === 'live' || ASOF.mode === 'saved')) chip.textContent = (ASOF.mode === 'live' ? 'Live data' : 'Saved copy') + ' · ' + fmtD(ASOF.data);
+}
+
+/* ── project data ───────────────────────────────────────── */
+let PROJECTS = [];
+const PF = { partner: '', status: '', vc: '', district: '', q: '', sortK: 'last_update', sortD: -1, page: 0 };
+const PAGE_SIZE = 20;
+const nn = v => (v === '' || v == null || isNaN(Number(v))) ? null : Number(v);
+const money = v => v == null ? 'n/a' : '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + 'M';
+
+function toProject(r) {
+  const p = Object.assign({}, r);
+  p.budget = nn(r.budget_current); p.annual = nn(r.annual_budget); p.cum = nn(r.disb_cum); p.disb25 = nn(r.disb_2526); p.proj26 = nn(r.proj_2627); p.priv = nn(r.private_invest);
+  p.start = r.start ? new Date(r.start + 'T12:00:00') : null; p.end = r.end ? new Date(r.end + 'T12:00:00') : null;
+  p.vcs = [...new Set([...splitList(r.value_chains), ...splitList(r.vc_other)])]; p.dists = splitList(r.districts);
+  p.vcn = p.vcs.length; p.dn = p.dists.filter(d => !/^Nationwide/i.test(d)).length; p.nationwide = p.dists.some(d => /^Nationwide/i.test(d));
+  p.pct = (p.budget > 0 && p.cum != null) ? p.cum / p.budget * 100 : null;
+  p.mip25 = [1,2,3,4,5,6,7].map(i => nn(r['mip25_' + i]) || 0); p.mip26 = [1,2,3,4,5,6,7].map(i => nn(r['mip26_' + i]) || 0);
+  return p;
+}
+function setProjectData(rows, mode) {
+  PROJECTS = rows.map(toProject);
+  ASOF.mode = mode;
+  ASOF.data = rows.map(r => r.last_update).filter(Boolean).sort().pop() || '';
+  ASOF.partner = rows.map(r => r.last_partner_update).filter(Boolean).sort().pop() || '';
+  ASOF.loaded = new Date();
+  const off = document.getElementById('projOffline'); if (off) off.style.display = (mode === 'baseline') ? 'block' : 'none';
+  stampAsOf(); renderPFBars(); renderProjectViews();
+}
+function filtered() {
+  const q = PF.q.trim().toLowerCase();
+  return PROJECTS.filter(p => (!PF.partner || p.partner === PF.partner) && (!PF.status || p.status === PF.status)
+    && (!PF.vc || p.vcs.includes(PF.vc)) && (!PF.district || p.dists.includes(PF.district))
+    && (!q || (p.project_name + ' ' + p.project_id + ' ' + p.partner + ' ' + p.funding_sources + ' ' + p.impl_partners + ' ' + p.value_chains + ' ' + p.vc_other + ' ' + p.districts).toLowerCase().includes(q)));
+}
+
+/* ── filter bars (one on each project page, kept in sync) ── */
+function opts(list, sel, all) { return '<option value="">' + all + '</option>' + list.map(v => '<option' + (v === sel ? ' selected' : '') + ' value="' + esc(v) + '">' + esc(v) + '</option>').join(''); }
+function renderPFBars() {
+  const partners = [...new Set(PROJECTS.map(p => p.partner))].sort();
+  const statuses = [...new Set(PROJECTS.map(p => p.status))].sort();
+  const cnt = {}; PROJECTS.forEach(p => p.vcs.forEach(v => cnt[v] = (cnt[v] || 0) + 1));
+  const vcs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b));
+  const dc = {}; PROJECTS.forEach(p => p.dists.forEach(d => dc[d] = (dc[d] || 0) + 1));
+  const dists = Object.keys(dc).sort();
+  document.querySelectorAll('[data-pfbar]').forEach(bar => {
+    bar.innerHTML = '<input type="search" data-f="q" placeholder="Search project, partner, funder..." value="' + esc(PF.q) + '">'
+      + '<select data-f="partner">' + opts(partners, PF.partner, 'All partners') + '</select>'
+      + '<select data-f="status">' + opts(statuses, PF.status, 'All statuses') + '</select>'
+      + '<select data-f="vc">' + opts(vcs, PF.vc, 'All value chains') + '</select>'
+      + '<select data-f="district">' + opts(dists, PF.district, 'All districts') + '</select>'
+      + '<button data-f="reset">Clear filters</button><span class="pcount" data-count></span>';
+    bar.querySelectorAll('[data-f]').forEach(el => {
+      const k = el.dataset.f;
+      if (k === 'reset') el.onclick = () => { Object.assign(PF, { partner: '', status: '', vc: '', district: '', q: '', page: 0 }); renderPFBars(); renderProjectViews(); };
+      else el.oninput = el.onchange = () => { PF[k] = el.value; PF.page = 0; renderProjectViews(k === 'q'); };
+    });
+  });
+}
+
+/* ── rendering ──────────────────────────────────────────── */
+let _rafPV = 0;
+function renderProjectViews(keepFocus) {
+  const list = filtered();
+  document.querySelectorAll('[data-count]').forEach(e => e.textContent = list.length + ' of ' + PROJECTS.length + ' projects');
+  if (keepFocus) document.querySelectorAll('[data-f=q]').forEach(el => { if (el.value !== PF.q) el.value = PF.q; });
+  renderProjectsPage(list);
+  if (document.getElementById('page-insights').classList.contains('active')) renderInsights(list);
+}
+function fdot(p) { return p.last_partner_update ? '<span class="fdot ' + ageClass(p.last_partner_update) + '" title="Partner-confirmed ' + fmtD(p.last_partner_update) + '"></span>' : '<span class="fdot baseline" title="Secretariat baseline, not yet confirmed by the partner"></span>'; }
+function sum(list, f) { return list.reduce((s, p) => s + (f(p) || 0), 0); }
+
+function renderProjectsPage(list) {
+  const both = list.filter(p => p.pct != null);
+  const rate = sum(both, p => p.cum) / (sum(both, p => p.budget) || 1) * 100;
+  const confirmed = list.filter(p => p.last_partner_update).length;
+  document.getElementById('projTiles').innerHTML = [
+    ['Projects', list.length, 'In the current filter'],
+    ['Total budget', money(sum(list, p => p.budget)), 'Current total budget, all years'],
+    ['Disbursed to date', both.length ? rate.toFixed(1) + '%' : 'n/a', money(sum(both, p => p.cum)) + ' of ' + money(sum(both, p => p.budget)) + ' (projects reporting both)'],
+    ['Confirmed by partners', confirmed + ' / ' + list.length, 'Updated through the partner form']
+  ].map(t => '<div class="stat-tile navy"><div class="stat-label">' + t[0] + '</div><div class="stat-value">' + t[1] + '</div><div class="stat-sub">' + t[2] + '</div></div>').join('');
+
+  const K = PF.sortK, D = PF.sortD;
+  const val = p => K === 'end' ? (p.end ? p.end.getTime() : 0) : K === 'last_update' ? (p.last_update || '') : (typeof p[K] === 'string' ? p[K].toLowerCase() : (p[K] == null ? -1 : p[K]));
+  const rows = list.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * D; });
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE)); PF.page = Math.min(PF.page, pages - 1);
+  const slice = rows.slice(PF.page * PAGE_SIZE, PF.page * PAGE_SIZE + PAGE_SIZE);
+  document.getElementById('projBody').innerHTML = slice.length ? slice.map(p => {
+    const per = p.start && p.end ? p.start.getFullYear() + '\u2013' + p.end.getFullYear() : 'n/a';
+    const pc = p.pct == null ? '<span style="color:var(--grey-500)">no data</span>' : '<div style="display:flex;align-items:center;gap:8px"><div class="mbar" style="flex:1"><i class="' + (p.pct > 100.5 ? 'over' : '') + '" style="width:' + Math.min(100, p.pct) + '%"></i></div><b style="font-size:.76rem;min-width:38px">' + p.pct.toFixed(0) + '%</b></div>';
+    return '<tr data-id="' + esc(p.project_id) + '"><td><div class="pname">' + esc(p.project_name || p.project_id) + '</div><div class="pid">' + esc(p.project_id) + '</div></td>'
+      + '<td>' + esc(p.partner) + '</td><td><span class="stpill ' + esc(p.status) + '">' + esc(p.status || 'n/a') + '</span></td><td>' + per + '</td>'
+      + '<td class="num">' + money(p.budget) + '</td><td class="num">' + money(p.annual) + (p.annual_budget_estimated === 'Yes' ? '<i class="est" title="Secretariat estimate: partner to confirm">est.</i>' : '') + '</td>'
+      + '<td>' + pc + '</td><td class="num">' + p.vcn + '</td><td class="num">' + (p.nationwide ? 'All' : p.dn) + '</td>'
+      + '<td style="white-space:nowrap">' + fdot(p) + fmtD(p.last_update) + '</td></tr>';
+  }).join('') : '<tr><td colspan="10" style="text-align:center;color:var(--grey-500);padding:26px">No projects match these filters.</td></tr>';
+  document.querySelectorAll('#projBody tr[data-id]').forEach(tr => tr.onclick = () => openProject(tr.dataset.id));
+  document.querySelectorAll('#projTable th').forEach(th => { th.classList.toggle('sorted', th.dataset.k === K); th.dataset.dir = D > 0 ? '▲' : '▼'; th.onclick = () => { PF.sortD = PF.sortK === th.dataset.k ? -PF.sortD : 1; PF.sortK = th.dataset.k; renderProjectViews(); }; });
+  document.getElementById('pgInfo').textContent = rows.length ? (PF.page * PAGE_SIZE + 1) + ' to ' + Math.min(rows.length, (PF.page + 1) * PAGE_SIZE) + ' of ' + rows.length : '';
+  document.getElementById('pgPrev').disabled = PF.page === 0; document.getElementById('pgNext').disabled = PF.page >= pages - 1;
+  document.getElementById('pgPrev').onclick = () => { PF.page--; renderProjectViews(); };
+  document.getElementById('pgNext').onclick = () => { PF.page++; renderProjectViews(); };
+  document.getElementById('pgCsv').onclick = () => downloadCSV(rows);
+}
+function downloadCSV(rows) {
+  const cols = ['project_id','partner','project_name','status','start','end','budget_current','annual_budget','disb_2526','disb_cum','proj_2627','value_chains','districts','last_update','last_partner_update'];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const blob = new Blob([[cols.join(',')].concat(rows.map(r => cols.map(c => q(r[c])).join(','))).join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dcafs-projects-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+}
+
+/* ── detail drawer ──────────────────────────────────────── */
+function openProject(id) {
+  const p = PROJECTS.find(x => x.project_id === id); if (!p) return;
+  const now = Date.now(), el = p.start && p.end ? Math.max(0, Math.min(100, (now - p.start) / (p.end - p.start) * 100)) : null;
+  const remain = p.budget != null && p.cum != null ? Math.max(0, p.budget - p.cum) : null;
+  const mip = (arr, title) => { const t = arr.reduce((a, b) => a + b, 0); return t ? '<div class="dsec"><h3>' + title + '</h3>' + MIP_AREAS.map((a, i) => arr[i] ? '<div class="bar-row"><div class="bar-label">' + a + '</div><div class="bar-track"><div class="bar-fill" style="width:' + arr[i] / Math.max.apply(null, arr) * 100 + '%;background:' + NAVY + '"></div></div><div class="bar-num">' + money(arr[i]) + '</div></div>' : '').join('') + '</div>' : ''; };
+  const txt = (l, v) => v ? '<div class="dtext"><em>' + l + '</em>' + esc(v) + '</div>' : '';
+  const d = document.getElementById('drawer');
+  d.innerHTML = '<div class="drawer-hd"><button class="x" onclick="closeProject()" aria-label="Close">&times;</button><div class="pid" style="color:#cdb98a">' + esc(p.project_id) + ' &middot; ' + esc(p.partner) + '</div><h2>' + esc(p.project_name) + '</h2>'
+    + '<span class="stpill ' + esc(p.status) + '">' + esc(p.status) + '</span> <span style="font-size:.72rem;opacity:.85;margin-left:6px">' + fdot(p) + 'Updated ' + fmtD(p.last_update) + ' (' + ago(p.last_update) + ')</span></div>'
+    + '<div class="drawer-bd">'
+    + '<div class="dsec"><h3>Timeline</h3>' + (el == null ? '<p style="font-size:.8rem;color:var(--grey-500)">Dates not available.</p>' : '<div class="tl"><i style="width:' + el + '%"></i></div><div class="tl-l"><span>' + fmtD(p.start.toISOString()) + '</span><span>' + el.toFixed(0) + '% of time elapsed</span><span>' + fmtD(p.end.toISOString()) + '</span></div>') + '</div>'
+    + '<div class="dsec"><h3>Money (US$ million)</h3><div class="kv">'
+    + '<div><span>Total budget</span><b>' + money(p.budget) + '</b></div><div><span>Annual budget FY25/26</span><b>' + money(p.annual) + (p.annual_budget_estimated === 'Yes' ? '<i class="est">est.</i>' : '') + '</b></div>'
+    + '<div><span>Disbursed FY25/26</span><b>' + money(p.disb25) + '</b></div><div><span>Disbursed to date</span><b>' + money(p.cum) + (p.pct != null ? ' (' + p.pct.toFixed(0) + '%)' : '') + '</b></div>'
+    + '<div><span>Still to disburse</span><b>' + money(remain) + '</b></div><div><span>Projection FY26/27</span><b>' + money(p.proj26) + '</b></div>'
+    + '<div><span>Private investment</span><b>' + money(p.priv) + '</b></div><div><span>Data completeness</span><b>' + esc(p.completeness) + '%</b></div></div>'
+    + (p.pct != null ? '<div class="mbar" style="margin-top:12px;height:10px"><i class="' + (p.pct > 100.5 ? 'over' : '') + '" style="width:' + Math.min(100, p.pct) + '%"></i></div>' : '') + '</div>'
+    + '<div class="dsec"><h3>Who</h3><div class="kv"><div><span>Funding sources</span><b style="font-size:.82rem">' + esc(p.funding_sources || 'n/a') + '</b></div><div><span>Implementing partners</span><b style="font-size:.82rem">' + esc(p.impl_partners || 'n/a') + '</b></div></div></div>'
+    + '<div class="dsec"><h3>Value chains and stage</h3>' + (p.vcs.map(v => '<span class="chip">' + esc(v) + '</span>').join('') || '<span style="font-size:.8rem;color:var(--grey-500)">None recorded</span>') + (p.vc_stage ? '<div style="margin-top:6px">' + splitList(p.vc_stage).map(v => '<span class="chip gold">' + esc(v) + '</span>').join('') + '</div>' : '') + (p.extension ? '<div style="font-size:.76rem;margin-top:4px">Works with public extension: <b>' + esc(p.extension) + '</b></div>' : '') + '</div>'
+    + '<div class="dsec"><h3>Districts</h3>' + (p.dists.map(v => '<span class="chip">' + esc(v) + '</span>').join('') || '<span style="font-size:.8rem;color:var(--grey-500)">None recorded</span>') + '</div>'
+    + mip(p.mip25, 'MIP-1 allocation FY2025/26') + mip(p.mip26, 'MIP-1 projection FY2026/27')
+    + '<div class="dsec"><h3>Results and activities</h3>' + (txt('Objectives', p.objectives) + txt('High-level indicators', p.indicators) + txt('Results to date', p.results) + txt('Key interventions', p.interventions) + txt('Annual results', p.annual_results) + txt('Beneficiaries', p.beneficiaries) || '<p style="font-size:.8rem;color:var(--grey-500)">No narrative has been submitted for this project yet.</p>') + '</div>'
+    + '<div class="dsec"><h3>Data history</h3><div class="kv"><div><span>Last updated</span><b>' + fmtD(p.last_update) + '</b></div><div><span>Last partner-confirmed</span><b>' + (p.last_partner_update ? fmtD(p.last_partner_update) : 'not yet') + '</b></div></div></div>'
+    + '</div>';
+  d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); document.getElementById('drawerMask').classList.add('open'); d.scrollTop = 0;
+}
+function closeProject() { document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerMask').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProject(); });
+
+/* ── insights ───────────────────────────────────────────── */
+const trunc = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const yearFrac = d => d.getFullYear() + d.getMonth() / 12 + (d.getDate() - 1) / 372;
+const MIPCOL = ['#0d2136', '#a8935a', '#7e2138', '#512137', '#2f3527', '#81845a', '#5b7a99'];
+function mk(id, cfg) { const old = Chart.getChart(id); if (old) old.destroy(); return new Chart(document.getElementById(id), cfg); }
+function goExplorer(patch) { Object.assign(PF, { partner: '', status: '', vc: '', district: '', q: '', page: 0 }, patch); renderPFBars(); renderProjectViews(); navigate(document.querySelector('[data-page=projects]')); }
+const GRID = '#c8ccd1';
+
+function renderInsights(list) {
+  /* timeline */
+  const g = list.filter(p => p.start && p.end).sort((a, b) => a.partner.localeCompare(b.partner) || a.start - b.start);
+  const now = yearFrac(new Date());
+  document.getElementById('ganttBox').style.height = Math.max(180, g.length * 17 + 70) + 'px';
+  const minY = g.length ? Math.floor(Math.min.apply(null, g.map(p => yearFrac(p.start)))) : now - 1, maxY = g.length ? Math.ceil(Math.max.apply(null, g.map(p => yearFrac(p.end)))) : now + 1;
+  mk('chartGantt', { type: 'bar',
+    data: { labels: g.map(p => p.project_id + '  ' + trunc(p.project_name, 34)), datasets: [
+      { label: 'Elapsed', data: g.map(p => [yearFrac(p.start), Math.min(yearFrac(p.end), Math.max(yearFrac(p.start), now))]), backgroundColor: NAVY, borderSkipped: false, barPercentage: .8, categoryPercentage: .9 },
+      { label: 'Remaining', data: g.map(p => [Math.max(yearFrac(p.start), Math.min(now, yearFrac(p.end))), yearFrac(p.end)]), backgroundColor: '#d8c99c', borderSkipped: false, barPercentage: .8, categoryPercentage: .9 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      onClick: (e, els) => { if (els.length) openProject(g[els[0].index].project_id); },
+      plugins: { datalabels: { display: false }, legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 10, weight: '600' } } },
+        tooltip: { callbacks: { title: i => g[i[0].dataIndex].project_name, label: c => c.datasetIndex ? '' : g[c.dataIndex].partner + ': ' + fmtD(g[c.dataIndex].start.toISOString()) + ' to ' + fmtD(g[c.dataIndex].end.toISOString()), afterLabel: c => c.datasetIndex ? '' : 'Total budget ' + money(g[c.dataIndex].budget) } } },
+      scales: { x: { min: minY, max: maxY, ticks: { stepSize: 1, callback: v => Math.round(v), color: AXIS_COLOR, font: { weight: '600' } }, grid: { color: GRID } }, y: { ticks: { autoSkip: false, font: { size: 9 }, color: AXIS_COLOR }, grid: { display: false } } } },
+    plugins: [{ id: 'today', afterDatasetsDraw(c) { const x = c.scales.x.getPixelForValue(now), a = c.chartArea; if (x < a.left || x > a.right) return; const t = c.ctx; t.save(); t.strokeStyle = '#7e2138'; t.setLineDash([5, 4]); t.lineWidth = 1.5; t.beginPath(); t.moveTo(x, a.top); t.lineTo(x, a.bottom); t.stroke(); t.setLineDash([]); t.fillStyle = '#7e2138'; t.font = 'bold 10px sans-serif'; t.fillText('Today', x + 4, a.top + 10); t.restore(); } }] });
+
+  /* budget vs disbursed */
+  const top = list.filter(p => p.budget > 0).sort((a, b) => b.budget - a.budget).slice(0, 20);
+  document.getElementById('spendBox').style.height = Math.max(160, top.length * 26 + 70) + 'px';
+  mk('chartSpend', { type: 'bar',
+    data: { labels: top.map(p => trunc(p.project_name, 40)), datasets: [
+      { label: 'Disbursed to date', data: top.map(p => Math.min(p.cum || 0, p.budget)), backgroundColor: NAVY, datalabels: { display: false } },
+      { label: 'Not yet disbursed', data: top.map(p => Math.max(p.budget - (p.cum || 0), 0)), backgroundColor: '#d8c99c',
+        datalabels: { ...hBarDatalabels, formatter: (v, c) => { const p = top[c.dataIndex]; return money(p.budget) + (p.pct == null ? '  (no disbursement data)' : '  ' + p.pct.toFixed(0) + '% disbursed'); }, color: '#1a2633', font: { weight: 'bold', size: 10 } } }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, onClick: (e, els) => { if (els.length) openProject(top[els[0].index].project_id); },
+      plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 10, weight: '600' } } }, tooltip: { callbacks: { title: i => top[i[0].dataIndex].project_name + ' (' + top[i[0].dataIndex].partner + ')', label: c => ' ' + c.dataset.label + ': ' + money(c.parsed.x) } } },
+      scales: { x: { stacked: true, grid: { color: GRID }, ticks: { callback: v => '$' + v + 'M', color: AXIS_COLOR, font: { weight: '600' } } }, y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: 9 }, color: AXIS_COLOR } } } } });
+
+  /* disbursement bands */
+  const bands = [['No data', p => p.pct == null], ['0%', p => p.pct != null && p.pct <= 0], ['1 to 25%', p => p.pct > 0 && p.pct <= 25], ['26 to 50%', p => p.pct > 25 && p.pct <= 50], ['51 to 75%', p => p.pct > 50 && p.pct <= 75], ['76 to 100%', p => p.pct > 75 && p.pct <= 100.5], ['Over 100% (check)', p => p.pct > 100.5]];
+  const bandRows = bands.map(b => list.filter(b[1]));
+  mk('chartBands', { type: 'bar', data: { labels: bands.map(b => b[0]), datasets: [{ data: bandRows.map(r => r.length), backgroundColor: bands.map((b, i) => i === 0 ? '#9aa5b1' : i === 6 ? '#b23a48' : NAVY), borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, onClick: (e, els) => { if (els.length) goExplorer({}); },
+      plugins: { datalabels: { ...barDatalabels, formatter: v => v, font: { weight: 'bold', size: 11 } }, tooltip: { callbacks: { label: c => ' ' + c.parsed.y + ' projects, ' + money(sum(bandRows[c.dataIndex], p => p.budget)) + ' total budget' } } },
+      scales: { x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: AXIS_COLOR } }, y: { grid: { color: GRID }, ticks: { stepSize: 1, precision: 0, color: AXIS_COLOR, font: { weight: '600' } } } } } });
+
+  /* size bands */
+  const sizes = [['Under $1M', p => p.budget < 1], ['$1M to 5M', p => p.budget >= 1 && p.budget < 5], ['$5M to 20M', p => p.budget >= 5 && p.budget < 20], ['$20M to 50M', p => p.budget >= 20 && p.budget < 50], ['$50M and over', p => p.budget >= 50]];
+  const withB = list.filter(p => p.budget != null);
+  const sizeRows = sizes.map(s => withB.filter(s[1]));
+  mk('chartSize', { type: 'bar', data: { labels: sizes.map(s => s[0]), datasets: [{ data: sizeRows.map(r => r.length), backgroundColor: GOLD, borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { datalabels: { ...barDatalabels, formatter: v => v, font: { weight: 'bold', size: 11 } }, tooltip: { callbacks: { label: c => ' ' + c.parsed.y + ' projects, ' + money(sum(sizeRows[c.dataIndex], p => p.budget)) + ' combined' } } },
+      scales: { x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: AXIS_COLOR } }, y: { grid: { color: GRID }, ticks: { stepSize: 1, precision: 0, color: AXIS_COLOR, font: { weight: '600' } } } } } });
+
+  /* MIP by partner */
+  const byP = {}; list.forEach(p => { const t = p.mip25.reduce((a, b) => a + b, 0); if (!t) return; const o = byP[p.partner] = byP[p.partner] || { n: 0, v: Array(7).fill(0) }; o.n++; p.mip25.forEach((x, i) => o.v[i] += x); });
+  const mp = Object.keys(byP).sort((a, b) => byP[b].v.reduce((x, y) => x + y, 0) - byP[a].v.reduce((x, y) => x + y, 0));
+  const withMip = list.filter(p => p.mip25.some(x => x > 0)).length;
+  document.getElementById('mipNote').textContent = 'Only projects that reported MIP-1 allocations are shown: ' + withMip + ' of ' + list.length + ' projects in this view.';
+  document.getElementById('mipBox').style.height = Math.max(150, mp.length * 30 + 80) + 'px';
+  mk('chartMip', { type: 'bar', data: { labels: mp.map(n => n + ' (' + byP[n].n + ')'), datasets: MIP_AREAS.map((a, i) => ({ label: a, data: mp.map(n => Math.round(byP[n].v[i] * 100) / 100), backgroundColor: MIPCOL[i],
+      datalabels: i === 6 ? { ...hBarDatalabels, formatter: (v, c) => money(byP[mp[c.dataIndex]].v.reduce((x, y) => x + y, 0)), font: { weight: 'bold', size: 10 } } : { display: false } })) },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 10, weight: '600' } } }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + money(c.parsed.x) } } },
+      scales: { x: { stacked: true, grid: { color: GRID }, ticks: { callback: v => '$' + v + 'M', color: AXIS_COLOR, font: { weight: '600' } } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: AXIS_COLOR } } } } });
+
+  /* heat maps */
+  const vcCount = {}; list.forEach(p => p.vcs.forEach(v => vcCount[v] = (vcCount[v] || 0) + 1));
+  const vcTop = Object.keys(vcCount).sort((a, b) => vcCount[b] - vcCount[a]).slice(0, 14);
+  const partners = [...new Set(list.map(p => p.partner))].sort((a, b) => list.filter(p => p.partner === b).length - list.filter(p => p.partner === a).length);
+  heat('heatPV', partners, vcTop, (r, c) => list.filter(p => p.partner === r && p.vcs.includes(c)).length, (r, c) => goExplorer({ partner: r, vc: c }));
+  const dCount = {}; list.forEach(p => p.dists.forEach(d => { if (!/^Nationwide/i.test(d)) dCount[d] = (dCount[d] || 0) + 1; }));
+  const dTop = Object.keys(dCount).sort((a, b) => dCount[b] - dCount[a]).slice(0, 16);
+  heat('heatVD', vcTop.slice(0, 12), dTop, (r, c) => list.filter(p => p.vcs.includes(r) && p.dists.includes(c)).length, (r, c) => goExplorer({ vc: r, district: c }));
+}
+function heat(id, rows, cols, f, click) {
+  const el = document.getElementById(id);
+  if (!rows.length || !cols.length) { el.innerHTML = '<p style="font-size:.8rem;color:var(--grey-500)">Nothing to show for these filters.</p>'; return; }
+  const grid = rows.map(r => cols.map(c => f(r, c))); const mx = Math.max(1, Math.max.apply(null, grid.map(r => Math.max.apply(null, r))));
+  el.innerHTML = '<table class="heat"><thead><tr><th></th>' + cols.map(c => '<th class="col">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>'
+    + rows.map((r, i) => '<tr><th class="row">' + esc(r) + '</th>' + grid[i].map((n, j) => { const a = .14 + .86 * n / mx; return n ? '<td data-r="' + i + '" data-c="' + j + '" style="background:rgba(13,33,54,' + a.toFixed(2) + ');color:' + (a > .5 ? '#fff' : '#0d2136') + '" title="' + esc(r) + ' / ' + esc(cols[j]) + ': ' + n + '">' + n + '</td>' : '<td class="zero">0</td>'; }).join('') + '</tr>').join('') + '</tbody></table>';
+  el.querySelectorAll('td[data-r]').forEach(td => td.onclick = () => click(rows[td.dataset.r], cols[td.dataset.c]));
+}
+
+/* hook page navigation so charts are built when their page is visible */
+const _navigate = navigate;
+navigate = function (el) { _navigate(el); const pid = el.dataset.page; if (pid === 'insights') setTimeout(() => renderInsights(filtered()), 30); };
+
+/* initial paint with the embedded baseline so project pages work before the feed is connected */
+document.addEventListener('DOMContentLoaded', () => { stampAsOf(); });
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   LIVE DATA CONNECTION  (Google Sheets published as CSV)
+   Fill in the three URLs below after publishing. Leave a URL empty
+   to keep showing the built-in snapshot.
+═══════════════════════════════════════════════════════════════ */
+const LIVE = {
+  FEED_URL:    'https://docs.google.com/spreadsheets/d/e/2PACX-1vQcPbPxBOcw3XuYyY5VMMz2VbtgmJWe2me3VQqCqi1MDnwjbVdfXEhGzKQZi2_4ApxLzDe2NLeOYDms/pub?gid=606104467&single=true&output=csv',   // Public_Feed  : File > Share > Publish to web > CSV
+  CHANGES_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQcPbPxBOcw3XuYyY5VMMz2VbtgmJWe2me3VQqCqi1MDnwjbVdfXEhGzKQZi2_4ApxLzDe2NLeOYDms/pub?gid=1310370924&single=true&output=csv',   // Public_Changes: same, other tab
+  FORM_URL:    'https://docs.google.com/forms/d/e/1FAIpQLScYwc1oXxJvXLZsdPBmlct16e3LZxIHFXk_gmIc87UogCo0Sg/viewform?usp=dialog',   // the Google Form link (partners should prefer their personalised link)
+  FRESH_DAYS:  90    // an update newer than this counts as "recent"
+};
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i+1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur.replace(/\r$/, '')); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur.replace(/\r$/, '')); rows.push(row); }
+  const head = rows.shift() || [];
+  const clean = v => String(v ?? '').replace(/[<>]/g, '').replace(/"/g, "'").trim();   // feed text is partner-typed: never let it carry markup
+  return rows.filter(r => r.some(v => v !== '')).map(r => Object.fromEntries(head.map((h, i) => [h.trim(), clean(r[i])])));
+}
+const num = v => (v === '' || v === undefined || isNaN(Number(v))) ? 0 : Number(v);
+const splitList = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
+const SHORT = { 'World Bank (WB)': 'WB', 'European Union (EU)': 'EU' };
+const shortName = n => SHORT[n] || n.replace(/\s*\(.*\)\s*/, '').trim();
+const MIP_AREAS = ['Agriculture Diversification','Irrigation Development','Mega Farms','Farm Inputs','Structured Markets','Agriculture Research','Agriculture Mechanization'];
+
+/** Turn feed rows (one per project) into the DATA shapes the charts already use. */
+function aggregateFeed(rows) {
+  const live = rows.filter(r => r.status !== 'Completed' && r.status !== 'Suspended' && !/^Pipeline/.test(r.status));
+  const byPartner = {}, vc = {}, geo = {}, mip = Array(7).fill(0);
+  let natCount = 0, disb = 0, budget = 0, mipProjects = 0;
+  live.forEach(r => {
+    const p = byPartner[r.partner] = byPartner[r.partner] || { name: r.partner, projects: 0, funding: 0, chainFreq: {}, last: '', lastPartner: '' };
+    p.projects++; p.funding += num(r.annual_budget);
+    if ((r.last_update || '') > p.last) p.last = r.last_update; if ((r.last_partner_update || '') > p.lastPartner) p.lastPartner = r.last_partner_update;
+    const chains = [...new Set([...splitList(r.value_chains), ...splitList(r.vc_other)])];
+    chains.forEach(c => {
+      p.chainFreq[c] = (p.chainFreq[c] || 0) + 1;
+      const v = vc[c] = vc[c] || { vc: c, val: 0, partners: new Set() };
+      v.val++; v.partners.add(r.partner);
+    });
+    splitList(r.districts).forEach(d => { if (/^Nationwide/i.test(d)) natCount++; else geo[d] = (geo[d] || 0) + 1; });
+    let hasMip = false;
+    for (let i = 0; i < 7; i++) { const v = num(r['mip25_' + (i + 1)]); mip[i] += v; if (v > 0) hasMip = true; }
+    if (hasMip) mipProjects++;
+    if (num(r.disb_cum) > 0 && num(r.budget_current) > 0) { disb += num(r.disb_cum); budget += num(r.budget_current); }
+  });
+  const partners = Object.values(byPartner).map(p => {
+    const chains = Object.keys(p.chainFreq).sort((a, b) => p.chainFreq[b] - p.chainFreq[a]);
+    return { name: p.name, projects: p.projects, funding: Math.round(p.funding * 100) / 100, chains: chains.join(', '), chainCount: chains.length, updated: p.last, partnerUpdated: p.lastPartner };
+  });
+  const vcs = Object.values(vc).map(v => ({ vc: v.vc, projects: v.val, donors: v.partners.size, partners: [...v.partners].map(shortName).join(', ') }))
+    .sort((a, b) => b.projects - a.projects || b.donors - a.donors);
+  vcs.forEach((v, i) => v.rank = i + 1);
+  const mipTotal = mip.reduce((a, b) => a + b, 0);
+  return {
+    partners,
+    geo: Object.entries(geo).map(([district, projects]) => ({ district, projects })).sort((a, b) => b.projects - a.projects),
+    densityProjects: vcs.map(v => ({ vc: v.vc, val: v.projects })),
+    densityDonors: vcs.map(v => ({ vc: v.vc, val: v.donors })),
+    vcFull: vcs.map(v => ({ vc: v.vc, partners: v.partners, donors: v.donors, projects: v.projects, rank: v.rank })),
+    topTier: vcs.slice(0, 3).map(v => ({ crop: v.vc, projects: v.projects, donors: v.donors, partners: v.partners })),
+    budget: mipTotal > 0 ? MIP_AREAS.map((area, i) => ({ area, pct: Math.round(mip[i] / mipTotal * 1000) / 10 })).sort((a, b) => b.pct - a.pct) : null,
+    totals: { funding: partners.reduce((s, p) => s + p.funding, 0), partners: partners.length, projects: live.length,
+              rate: budget > 0 ? disb / budget * 100 : null, natCount, mipProjects }
+  };
+}
+
+function setText(id, t) { const e = document.getElementById(id); if (e) e.textContent = t; }
+
+function rerenderLive() {
+  ['chartFundingBar','chartProjectsBar','chartGeo','chartVCProjects','chartVCDonors','chartOverlap'].forEach(n => {
+    if (window[n] && typeof window[n].destroy === 'function') window[n].destroy();
+  });
+  buildOverview(); buildGeo(); buildPortfolio(); buildBudget(); buildValueChains(); buildOverlap();
+}
+
+function applyFeed(rows, mode) {
+  const A = aggregateFeed(rows);
+  if (!A.partners.length) throw new Error('feed has no active projects');
+  DATA.partners = A.partners; DATA.geo = A.geo; DATA.densityProjects = A.densityProjects; DATA.densityDonors = A.densityDonors;
+  DATA.vcFull = A.vcFull; DATA.topTier = A.topTier; const mipCover = A.totals.mipProjects / A.totals.projects, note = document.getElementById('budgetNote');
+  if (A.budget && mipCover >= 0.5) { DATA.budget = A.budget; if (note) note.style.display = 'none'; }
+  else if (note) { note.style.display = 'block';
+    note.textContent = 'Showing the November 2026 snapshot. Live MIP-1 data covers only ' + A.totals.mipProjects + ' of ' + A.totals.projects + ' projects so far; it will replace the snapshot once at least half of projects have reported.'; }
+  setText('tileFunding', '$' + A.totals.funding.toFixed(2) + 'M');
+  setText('tilePartners', A.totals.partners);
+  setText('tileProjects', A.totals.projects);
+  setText('tileRate', A.totals.rate === null ? 'n/a' : A.totals.rate.toFixed(1) + '%');
+  setText('badgePartners', A.totals.partners + ' Partners');
+  setText('badgeFunding', 'US$ ' + A.totals.funding.toFixed(2) + 'M');
+  const last = rows.map(r => r.last_update).filter(Boolean).sort().pop();
+  if (last) setText('updatedAt', 'data as of ' + fmtD(last));
+  rerenderLive();
+  buildReporting(rows);
+  setProjectData(rows, mode || 'live');
+  return A;
+}
+
+function setChip(kind, text) {
+  const e = document.getElementById('badgeLive'); if (!e) return;
+  e.textContent = text; e.className = 'badge ' + (kind === 'live' ? 'live-ok' : 'live-off');
+}
+
+function daysSince(iso) { return iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86400000) : Infinity; }
+
+function buildReporting(rows, changes) {
+  const live = rows.filter(r => r.status !== 'Completed' && r.status !== 'Suspended' && !/^Pipeline/.test(r.status));
+  const recent = live.filter(r => daysSince(r.last_partner_update) <= LIVE.FRESH_DAYS).length;
+  const never = live.filter(r => !r.last_partner_update).length;
+  const avg = live.length ? Math.round(live.reduce((s, r) => s + num(r.completeness), 0) / live.length) : 0;
+  const est = live.filter(r => r.annual_budget_estimated === 'Yes').length;
+  setText('repRecent', recent + ' / ' + live.length);
+  setText('repNever', never);
+  setText('repComplete', avg + '%');
+  setText('repEstimated', est);
+  const by = {};
+  live.forEach(r => { const p = by[r.partner] = by[r.partner] || { n: 0, fresh: 0, comp: 0, flags: 0, last: '' };
+    p.n++; if (daysSince(r.last_partner_update) <= LIVE.FRESH_DAYS) p.fresh++; p.comp += num(r.completeness); p.flags += num(r.flag_count);
+    if ((r.last_partner_update || '') > p.last) p.last = r.last_partner_update; });
+  const tb = document.getElementById('repBody');
+  tb.innerHTML = Object.entries(by).sort((a, b) => (b[1].fresh / b[1].n) - (a[1].fresh / a[1].n) || b[1].n - a[1].n).map(([name, p]) => {
+    const pct = Math.round(100 * p.fresh / p.n);
+    return `<tr><td class="name-cell">${esc(name)}</td><td class="num">${p.n}</td>
+      <td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:8px;background:var(--grey-100);border-radius:6px;min-width:80px"><div style="width:${pct}%;height:8px;border-radius:6px;background:${pct >= 50 ? 'var(--navy)' : 'var(--gold)'}"></div></div><span style="font-weight:700;font-size:.8rem;min-width:64px">${p.fresh} of ${p.n}</span></div></td>
+      <td>${p.last || '<span style="color:var(--grey-500)">not yet</span>'}</td>
+      <td class="num">${Math.round(p.comp / p.n)}%</td><td class="num">${p.flags}</td></tr>`;
+  }).join('');
+  if (changes) {
+    const el = document.getElementById('repChanges');
+    el.innerHTML = changes.length ? changes.slice(0, 15).map(c => `<div style="padding:10px 0;border-bottom:1px solid var(--grey-100)">
+      <div style="font-weight:700;font-size:.85rem;color:var(--navy)">${esc(c.project_name || c.project_id)} <span style="font-weight:600;color:var(--grey-500)">· ${esc(c.partner)}</span></div>
+      <div style="font-size:.78rem;color:var(--grey-800);margin-top:2px">${esc(c.changes)}</div>
+      <div style="font-size:.7rem;color:var(--grey-500);margin-top:2px">${fmtD(c.date)}</div></div>`).join('')
+      : '<p style="font-size:.82rem;color:var(--grey-500)">No partner updates have been approved yet. They will appear here as partners report.</p>';
+  }
+}
+
+async function fetchCSV(url) {
+  const sep = url.includes('?') ? '&' : '?';
+  const res = await fetch(url + sep + '_=' + Math.floor(Date.now() / 300000), { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.text();
+}
+
+async function loadLive() {
+  const btn = document.getElementById('repFormLink');
+  if (btn && LIVE.PORTAL_URL) { btn.href = LIVE.PORTAL_URL; btn.style.display = 'inline-block'; }
+  if (!LIVE.FEED_URL) { setChip('off', 'Offline snapshot'); document.getElementById('repOffline').style.display = 'block'; setProjectData(parseCSV(FEED_BASELINE_CSV), 'baseline'); return; }
+  let text, fromCache = false;
+  try {
+    text = await fetchCSV(LIVE.FEED_URL);
+    try { localStorage.setItem('dcafs_feed', text); } catch (e) {}
+  } catch (err) {
+    try { text = localStorage.getItem('dcafs_feed'); fromCache = !!text; } catch (e) {}
+    if (!text) { setChip('off', 'Offline snapshot'); document.getElementById('repOffline').style.display = 'block'; console.warn('Live feed failed:', err); setProjectData(parseCSV(FEED_BASELINE_CSV), 'baseline'); return; }
+  }
+  try {
+    const rows = parseCSV(text);
+    applyFeed(rows, fromCache ? 'saved' : 'live');
+    setChip(fromCache ? 'off' : 'live', fromCache ? 'Saved copy' : 'Live data');
+    stampAsOf();
+    if (LIVE.CHANGES_URL) {
+      try { buildReporting(rows, parseCSV(await fetchCSV(LIVE.CHANGES_URL))); } catch (e) { buildReporting(rows, []); }
+    } else buildReporting(rows, []);
+  } catch (err) { console.warn('Live feed could not be read:', err); setChip('off', 'Offline snapshot'); setProjectData(parseCSV(FEED_BASELINE_CSV), 'baseline'); }
+}
+loadLive();
 </script>
 </body>
 </html>
