@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCAFS Partner Portal</title>
+<meta name="robots" content="noindex">
+<meta name="shortcut icon" href="DCAFS.png" type="image/png">
+<link rel="icon" href="data:,">
+<style>
+  :root{--navy:#0d2136;--navy-dk:#091a2b;--navy-lt:#e8edf3;--gold:#a8935a;--gold-dk:#8c7a4a;--gold-lt:#f7f3eb;--g100:#eef1f5;--g300:#c8d0db;--g500:#555f6b;--g800:#2c3a47;--red:#9b2c2c;--green:#1d6b34;--bg:#d3d6d9;--card:#ffffff;--text:#1a2633;--radius:12px;--radius-sm:8px;--shadow-card:0 4px 20px rgba(0,0,0,.07);}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45}
+  header.top{background:var(--navy);color:#fff;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+  .brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .logo-box{background:#fff;padding:8px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--navy);outline:1px solid rgba(255,255,255,.25);display:flex;align-items:center;gap:12px}
+  .logo-box img{height:36px;width:auto;object-fit:contain;border-radius:6px}
+  .logo-box span{font-size:.76rem;color:var(--navy);font-weight:600;letter-spacing:.02em;line-height:1.3}
+  .powered-by{position:fixed;bottom:20px;right:20px;background:#fff;padding:.55rem 1.1rem;border-radius:40px;box-shadow:0 4px 20px rgba(13,33,54,.12);border:1px solid rgba(13,33,54,.07);display:flex;align-items:center;gap:.55rem;font-size:.76rem;font-weight:400;color:var(--g500);z-index:100}
+  .powered-by img{height:26px;width:auto;object-fit:contain}
+  .has-bottom .powered-by{bottom:84px}
+  @media (max-width:640px){.powered-by{bottom:14px;right:12px}.has-bottom .powered-by{bottom:132px}}
+  header.top h1{font-size:1rem;margin:0;font-weight:700;letter-spacing:.01em;color:#fff}
+  .ttl{font-size:.7rem;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  button{font:inherit;cursor:pointer}
+  .btn{border:0;border-radius:8px;padding:10px 18px;font-weight:700;font-size:.9rem}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.gold{background:var(--gold);color:#fff}
+  .btn.primary:hover{background:var(--navy-dk)}.btn.gold:hover{background:var(--gold-dk)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--g300);color:var(--g800)}
+  .btn.link{background:none;color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 14px;font-size:.8rem;display:inline-flex;align-items:center;gap:7px;border-radius:var(--radius-sm)}
+  a.btn.link{text-decoration:none}
+  .btn.link:hover{background:rgba(255,255,255,.1)}
+  .btn.link svg{font-size:1.15em}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  main{max-width:980px;margin:0 auto;padding:22px 16px 120px}
+  .card{background:var(--card);border:1px solid var(--g300);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:20px 22px;margin-bottom:16px}
+  h2{margin:0 0 4px;font-size:1.25rem;color:var(--navy)}
+  h3{margin:0 0 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dk)}
+  p.sub{margin:0 0 16px;color:var(--g500);font-size:.88rem}
+  label.lab{display:block;font-weight:600;font-size:.84rem;margin-bottom:4px}
+  .help{font-size:.76rem;color:var(--g500);margin-top:3px}
+  input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--g300);border-radius:8px;font:inherit;background:var(--card);color:var(--g800)}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .login{max-width:420px;margin:40px auto}
+  .field{margin-bottom:16px;padding-left:10px;border-left:3px solid transparent}
+  .field.changed{border-left-color:var(--gold)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1.5px solid var(--g300);border-radius:20px;padding:5px 12px;font-size:.8rem;background:var(--card);color:var(--g800)}
+  .chip.on{background:#0d2136;border-color:#0d2136;color:#fff}
+  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .pcard{background:var(--card);border:1px solid var(--g300);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .pcard .id{font-size:.72rem;font-weight:700;color:var(--gold-dk);letter-spacing:.06em}
+  .pcard .name{font-weight:700;color:var(--navy);line-height:1.3}
+  .meta{font-size:.78rem;color:var(--g500)}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--g100);color:var(--g800);margin-right:4px}
+  .tag.warn{background:var(--gold-lt);color:var(--gold-dk)}
+  .tag.ok{background:#e3f1e6;color:#1d6b34}
+  .bar{height:6px;background:var(--g100);border-radius:6px;overflow:hidden}.bar>i{display:block;height:6px;background:var(--gold)}
+  .err{background:#fdecec;color:var(--red);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.85rem}
+  .note{background:var(--gold-lt);border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:.82rem;margin:0 0 12px}
+  .bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--g300);padding:12px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:15}
+  .bottom .count{font-size:.85rem;color:var(--g500);margin-right:auto;max-width:520px;width:100%}
+  @media (min-width:700px){.bottom .count{width:auto}}
+  .hidden{display:none!important}
+  .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .codein{font-size:1.5rem;letter-spacing:.35em;text-align:center}
+  .priv{font-size:.72rem;color:var(--g500);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo-box"><img src="DCAFS.png" alt="DCAFS Logo" onerror="this.style.display='none'"><span>Donor Committee on<br>Agriculture &amp; Food Security</span></div>
+    <div><div class="ttl">Partner Portal</div><h1>Update your project data</h1></div>
+  </div>
+  <div class="brand">
+    <a class="btn link" id="dashLink" href="EQUIP.html"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="m13 8l-7 6l7 7"/><path d="M6 14h22.994c6.883 0 12.728 5.62 12.996 12.5c.284 7.27-5.723 13.5-12.996 13.5H11.998"/></g></svg>Return to dashboard</a>
+  </div>
+</header>
+<main id="app"></main>
+<div class="powered-by"><span>Powered by</span><img src="EquipLogo.png" alt="EQUIP" onerror="this.style.display='none'"></div>
+<div class="bottom hidden" id="bottom">
+  <div class="count" id="count"></div>
+  <button class="btn ghost" id="btnBack" type="button">Back</button>
+  <button class="btn gold" id="btnConfirm" type="button">Everything is current</button>
+  <button class="btn primary" id="btnSubmit" type="button">Submit update</button>
+</div>
+<script>
+/* ===== SETTINGS: paste the Apps Script Web app URL here (Deploy > Manage deployments) ===== */
+var PORTAL_API = 'https://script.google.com/macros/s/AKfycbwYMMFrbNtgz7qzKwjO6JDv-P9c3aRXrHD9jBayV9wc-LGsfwUPdjn8HPzIWB69bA2c/exec';
+/* ========================================================================================== */
+(function(){
+var S = { data: null, partner: '', name: '', email: '', cur: null, proj: null, vals: {}, isNew: false, busy: false };
+var app = document.getElementById('app');
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function show(html){ app.innerHTML = html; window.scrollTo(0,0); }
+function setBottom(on){ $('bottom').classList.toggle('hidden', !on); document.body.classList.toggle('has-bottom', !!on); }
+function setErr(t){ var e=$('err'); if(e){ e.textContent=t||''; e.classList.toggle('hidden',!t);} }
+function lsGet(k){ try{return localStorage.getItem(k)||'';}catch(e){return '';} }
+function lsSet(k,v){ try{localStorage.setItem(k,v);}catch(e){} }
+function configured(){ return PORTAL_API && PORTAL_API.indexOf('http')===0; }
+
+/* ---------- talking to the Apps Script web app ---------- */
+function apiLoad(){
+  return fetch(PORTAL_API+'?action=load',{method:'GET',redirect:'follow'}).then(function(r){return r.json();});
+}
+function apiSubmit(body){
+  body.action='submit';
+  // text/plain keeps this a "simple" request, so the browser sends no CORS pre-flight (Apps Script cannot answer one)
+  return fetch(PORTAL_API,{method:'POST',redirect:'follow',body:JSON.stringify(body)}).then(function(r){return r.json();});
+}
+
+/* ---------- start / home ---------- */
+function start(flash){
+  setBottom(false);
+  if(!configured()){ show('<div class="card"><div class="err">This page is not connected yet: the Web app URL has not been set (PORTAL_API at the top of the file).</div></div>'); return; }
+  show('<div class="card"><p class="sub" style="margin:0">Loading the current project data...</p></div>');
+  apiLoad().then(function(d){
+    if(!d||!d.ok){ show('<div class="card"><div class="err">'+esc((d&&d.error)||'Could not load the data.')+'</div></div>'); return; }
+    S.data=d; if(!S.partner||d.partners.indexOf(S.partner)<0) S.partner=lsGet('dcafs_partner'); viewHome(flash);
+  }).catch(function(){ show('<div class="card"><div class="err">Could not reach the data service. Check your connection and try again.</div><button class="btn primary" id="retry" type="button">Try again</button></div>'); var r=$('retry'); if(r) r.onclick=function(){start();}; });
+}
+function ago(iso){ if(!iso) return 'never'; var d=Math.floor((Date.now()-new Date(iso).getTime())/86400000); return d<=0?'today':(d===1?'yesterday':d+' days ago'); }
+function viewHome(flash){
+  setBottom(false);
+  var d=S.data, h='';
+  if(flash) h+='<div class="note">'+esc(flash)+'</div>';
+  h+='<div class="card"><h2>Update your projects</h2><p class="sub">Choose your organisation, tell us who you are, then pick a project. Current values are pre-filled: change only what is new or wrong. Every update is reviewed by the DCAFS Secretariat before it appears on the dashboard.</p>'+
+    '<div id="err" class="err hidden"></div><div class="grid2">'+
+    '<div class="field"><label class="lab" for="org">Your organisation</label><select id="org"><option value="">Choose...</option>'+d.partners.map(function(p){return '<option'+(p===S.partner?' selected':'')+'>'+esc(p)+'</option>';}).join('')+'</select></div>'+
+    '<div class="field"><label class="lab" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" value="'+esc(S.name||lsGet('dcafs_name'))+'"></div>'+
+    '<div class="field"><label class="lab" for="em">Your e-mail address</label><input id="em" type="email" autocomplete="email" value="'+esc(S.email||lsGet('dcafs_email'))+'"><div class="help">Only used by the Secretariat to follow up. It is never shown on the dashboard.</div></div>'+
+    '</div><input id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></div>';
+  h+='<div id="plist"></div>'; show(h);
+  var org=$('org');
+  var draw=function(){
+    S.partner=org.value; lsSet('dcafs_partner',S.partner);
+    var box=$('plist'); if(!S.partner){ box.innerHTML=''; return; }
+    var mine=S.data.projects.filter(function(p){return p.rec.partner===S.partner;}), x='';
+    x+='<div class="toprow"><h2 style="margin:0">'+esc(S.partner)+'</h2><button class="btn gold" id="bNew" type="button">+ Add a new project</button></div>';
+    if(!mine.length) x+='<div class="card"><p class="sub" style="margin:0">No projects are on record for this organisation yet. Use "Add a new project".</p></div>';
+    x+='<div class="projects">';
+    mine.forEach(function(p,i){
+      var r=p.rec, tags='';
+      if(p.estimated) tags+='<span class="tag warn">Annual budget to confirm</span>';
+      if(p.pending) tags+='<span class="tag ok">'+p.pending+' update awaiting review</span>';
+      x+='<div class="pcard"><div class="id">'+esc(r.project_id)+' &middot; '+esc(r.status||'Status not set')+'</div><div class="name">'+esc(r.project_name||'(unnamed project)')+'</div>'+
+        '<div class="meta">Budget US$ '+(r.budget_current===''?'n/a':esc(Number(r.budget_current).toLocaleString('en-US',{maximumFractionDigits:2})))+'M &middot; ends '+esc(r.end||'n/a')+'<br>Last updated by a partner: '+ago(p.lastForm)+'</div>'+
+        '<div class="bar" title="Completeness"><i style="width:'+p.completeness+'%"></i></div><div class="meta">'+p.completeness+'% of key fields filled</div><div>'+tags+'</div>'+
+        '<button class="btn primary" data-id="'+esc(r.project_id)+'" type="button" style="margin-top:auto">Review and update</button></div>';
+    });
+    box.innerHTML=x+'</div>';
+    var go=function(p){ if(!identOk()) return; openEditor(p); };
+    $('bNew').onclick=function(){ go(null); };
+    Array.prototype.forEach.call(box.querySelectorAll('.pcard button'),function(b){ b.onclick=function(){ go(S.data.projects.filter(function(p){return p.rec.project_id===b.getAttribute('data-id');})[0]); }; });
+  };
+  org.onchange=draw; draw();
+}
+function identOk(){
+  S.name=$('nm').value.trim(); S.email=$('em').value.trim();
+  if(!S.partner){ setErr('Choose your organisation first.'); window.scrollTo(0,0); return false; }
+  if(!S.name){ setErr('Please enter your name.'); window.scrollTo(0,0); return false; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)){ setErr('Please enter a valid e-mail address.'); window.scrollTo(0,0); return false; }
+  S.honey=$('website').value; lsSet('dcafs_name',S.name); lsSet('dcafs_email',S.email); setErr(''); return true;
+}
+
+/* ---------- editor ---------- */
+var IDENT = {project_id:1, partner:1};
+function toArr(v){ return String(v||'').split(/\s*,\s*/).filter(Boolean); }
+function normVal(f,v){ if(f.kind==='check') return toArr(v).sort().join(', '); if(v===null||v===undefined) return ''; return String(v); }
+function openEditor(p){
+  S.isNew=!p; S.cur=p?p.rec:{}; S.proj=p; S.vals={};
+  S.data.schema.fields.forEach(function(f){ if(IDENT[f.key]) return; S.vals[f.key]=p?S.cur[f.key]:''; if(S.vals[f.key]===undefined||S.vals[f.key]===null) S.vals[f.key]=''; });
+  viewEditor();
+}
+function fieldHtml(f){
+  var v=S.vals[f.key], id='f_'+f.key, h='<div class="field" id="w_'+f.key+'"><label class="lab" for="'+id+'">'+esc(f.title)+'</label>';
+  if(f.key==='annual_budget' && S.proj && S.proj.estimated) h+='<div class="note" style="margin-bottom:6px">This figure is a Secretariat estimate (total budget &divide; 5). Enter the real annual budget, or press "Everything is current" to accept it.</div>';
+  if(f.kind==='num') h+='<input id="'+id+'" type="number" step="any" min="0" inputmode="decimal" value="'+esc(v)+'">';
+  else if(f.kind==='date') h+='<input id="'+id+'" type="date" value="'+esc(v)+'">';
+  else if(f.kind==='para') h+='<textarea id="'+id+'">'+esc(v)+'</textarea>';
+  else if(f.kind==='list'){ h+='<select id="'+id+'"><option value=""></option>'+(f.choices||[]).map(function(c){return '<option'+(c===v?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select>'; }
+  else if(f.kind==='check'){ var on=toArr(v); h+='<div class="chips" id="'+id+'">'+f.choices.map(function(c){ return '<button type="button" class="chip'+(on.indexOf(c)>=0?' on':'')+'" data-v="'+esc(c)+'">'+esc(c)+'</button>'; }).join('')+'</div>'; }
+  else h+='<input id="'+id+'" type="text" value="'+esc(v)+'">';
+  if(f.private) h+='<div class="help">Private field: the stored value is not shown here. Leave blank to keep it.</div>';
+  if(f.help) h+='<div class="help">'+esc(f.help)+'</div>';
+  return h+'</div>';
+}
+function viewEditor(){
+  setBottom(true); var d=S.data, f=d.schema.fields, h='';
+  var title=S.isNew?'New project':esc(S.cur.project_name||S.cur.project_id);
+  h+='<div class="toprow"><div><h2>'+title+'</h2><p class="sub" style="margin:0">'+esc(S.partner)+' &middot; '+(S.isNew?'Fill in what you know. The Secretariat reviews it before it appears on the dashboard.':esc(S.cur.project_id)+' &middot; Current values are pre-filled. Change only what is new or wrong, then submit.')+'</p></div></div>';
+  h+='<div id="err" class="err hidden"></div>';
+  var sec='', open=false;
+  f.forEach(function(x){ if(IDENT[x.key]) return;
+    if(x.section!==sec){ if(open) h+='</div></div>'; sec=x.section; open=true; h+='<div class="card"><h3>'+esc(sec.replace(/^\d+\.\s*/,''))+'</h3><div class="'+(sec.indexOf('Timing')>=0||sec.indexOf('MIP')>=0?'grid2':'')+'">'; }
+    h+=fieldHtml(x); });
+  if(open) h+='</div></div>';
+  show(h); bindEditor(); updateCount();
+}
+function bindEditor(){
+  S.data.schema.fields.forEach(function(f){ if(IDENT[f.key]) return;
+    var el=$('f_'+f.key); if(!el) return;
+    if(f.kind==='check'){ Array.prototype.forEach.call(el.querySelectorAll('.chip'),function(c){ c.onclick=function(){ c.classList.toggle('on'); S.vals[f.key]=Array.prototype.map.call(el.querySelectorAll('.chip.on'),function(x){return x.getAttribute('data-v');}).join(', '); mark(f); }; }); }
+    else { var fn=function(){ S.vals[f.key]=el.value; mark(f); }; el.oninput=fn; el.onchange=fn; } });
+}
+function changedKeys(){
+  var out=[]; S.data.schema.fields.forEach(function(f){ if(IDENT[f.key]) return; var a=normVal(f,S.vals[f.key]), b=S.isNew?'':normVal(f,S.cur[f.key]); if(a!==b && a!=='') out.push(f.key); }); return out;
+}
+function mark(f){ var w=$('w_'+f.key); if(!w) return; var a=normVal(f,S.vals[f.key]), b=S.isNew?'':normVal(f,S.cur[f.key]); w.classList.toggle('changed',a!==b && a!==''); updateCount(); }
+function updateCount(){ var n=changedKeys().length; $('count').textContent = n? n+' field'+(n>1?'s':'')+' changed' : (S.isNew?'Fill in the project details':'No changes yet'); $('btnSubmit').disabled=(n===0); $('btnConfirm').classList.toggle('hidden',S.isNew); }
+function submit(confirm){
+  if(S.busy) return; var vals={}, keys=changedKeys();
+  keys.forEach(function(k){ vals[k]=S.vals[k]; });
+  var body={contact_name:S.name, contact_email:S.email, website:S.honey||'',
+            payload:{project_id:S.isNew?'NEW':S.cur.project_id, values:vals, confirm:!!confirm, partner:S.partner}};
+  S.busy=true; $('btnSubmit').disabled=true; $('btnConfirm').disabled=true; setErr('');
+  apiSubmit(body).then(function(r){
+    S.busy=false; $('btnConfirm').disabled=false;
+    if(!r||!r.ok){ setErr((r&&r.error)||'Something went wrong. Nothing was saved.'); window.scrollTo(0,0); updateCount(); return; }
+    start(r.message);
+  }).catch(function(){ S.busy=false; $('btnConfirm').disabled=false; updateCount(); setErr('Could not reach the data service. Nothing was saved: please try again.'); window.scrollTo(0,0); });
+}
+$('btnSubmit').onclick=function(){ submit(false); };
+$('btnConfirm').onclick=function(){ submit(true); };
+var discardArmed=false;
+$('btnBack').onclick=function(){ if(changedKeys().length && !discardArmed){ discardArmed=true; $('btnBack').textContent='Discard changes?'; setTimeout(function(){discardArmed=false;$('btnBack').textContent='Back';},4000); return; } discardArmed=false; $('btnBack').textContent='Back'; viewHome(); };
+start();
+})();
+</script>
+</body>
+</html>
