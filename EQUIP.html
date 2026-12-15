@@ -150,7 +150,7 @@
   .badge-gold { background: var(--gold); color: #fff; }
   .live-ok { background: #e3f1e6; color: #1d6b34; }
   .live-off { background: #f1ebdc; color: #7a6a3d; }
-  .rep-btn { display:none; background: var(--navy); color:#fff; font-weight:700; font-size:.8rem; padding:9px 16px; border-radius:var(--radius-sm); margin-bottom:18px; }
+  .rep-btn { display:none; align-items:center; gap:8px; background: var(--navy); color:#fff; font-weight:700; font-size:.8rem; padding:9px 16px; border-radius:var(--radius-sm); margin-bottom:18px; }
   .rep-note { display:none; background: var(--gold-lt); border:1px solid var(--gold); border-radius:var(--radius-sm); padding:12px 14px; font-size:.8rem; margin-bottom:18px; color: var(--grey-800); }
 
   /* main */
@@ -865,10 +865,10 @@
     <section id="page-reporting" class="page" data-asof="live">
       <div class="page-hdr">
         <h1>Partner Reporting</h1>
-        <p>Who has updated their projects, and what changed. Approved partner staff sign in to the partner portal to update their own projects; the Secretariat reviews each update before it appears on the dashboard.</p>
+        <p>Who has updated their projects, and what changed. Partners update their own projects in the partner portal (current values are pre-filled); the Secretariat reviews each update before it appears on the dashboard.</p>
       </div>
       <div class="rep-note" id="repOffline">The live data feed is not connected yet, so reporting status is not available. Add the published CSV links in the LIVE settings at the bottom of this file.</div>
-      <a class="rep-btn" id="repFormLink" href="#" target="_blank" rel="noopener">Open the partner portal</a>
+      <a class="rep-btn" id="repFormLink" href="#" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 36 36"><path fill="currentColor" d="M21 12H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1M8 10h12V7.94H8Z"/><path fill="currentColor" d="M21 14.08H7a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h11.36L22 16.3v-1.22a1 1 0 0 0-1-1M20 18H8v-2h12Z"/><path fill="currentColor" d="M11.06 31.51v-.06l.32-1.39H4V4h20v10.25l2-1.89V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v28a1 1 0 0 0 1 1h8a3.4 3.4 0 0 1 .06-.49"/><path fill="currentColor" d="m22 19.17l-.78.79a1 1 0 0 0 .78-.79"/><path fill="currentColor" d="M6 26.94a1 1 0 0 0 1 1h4.84l.3-1.3l.13-.55v-.05H8V24h6.34l2-2H7a1 1 0 0 0-1 1Z"/><path fill="currentColor" d="m33.49 16.67l-3.37-3.37a1.61 1.61 0 0 0-2.28 0L14.13 27.09L13 31.9a1.61 1.61 0 0 0 1.26 1.9a1.6 1.6 0 0 0 .31 0a1.2 1.2 0 0 0 .37 0l4.85-1.07L33.49 19a1.6 1.6 0 0 0 0-2.27ZM18.77 30.91l-3.66.81l.89-3.63L26.28 17.7l2.82 2.82Zm11.46-11.52l-2.82-2.82L29 15l2.84 2.84Z"/></svg>Update project data</a>
       <div class="stat-grid">
         <div class="stat-tile navy"><div class="stat-label">Updated by partners recently</div><div class="stat-value" id="repRecent">-</div><div class="stat-sub">Projects, last 90 days</div></div>
         <div class="stat-tile navy"><div class="stat-label">Awaiting first partner update</div><div class="stat-value" id="repNever">-</div><div class="stat-sub">Still baseline data only</div></div>
@@ -2953,7 +2953,7 @@ document.addEventListener('DOMContentLoaded', () => { stampAsOf(); });
 const LIVE = {
   FEED_URL:    'https://docs.google.com/spreadsheets/d/e/2PACX-1vQcPbPxBOcw3XuYyY5VMMz2VbtgmJWe2me3VQqCqi1MDnwjbVdfXEhGzKQZi2_4ApxLzDe2NLeOYDms/pub?gid=606104467&single=true&output=csv',   // Public_Feed  : File > Share > Publish to web > CSV
   CHANGES_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQcPbPxBOcw3XuYyY5VMMz2VbtgmJWe2me3VQqCqi1MDnwjbVdfXEhGzKQZi2_4ApxLzDe2NLeOYDms/pub?gid=1310370924&single=true&output=csv',   // Public_Changes: same, other tab
-  FORM_URL:    'https://docs.google.com/forms/d/e/1FAIpQLScYwc1oXxJvXLZsdPBmlct16e3LZxIHFXk_gmIc87UogCo0Sg/viewform?usp=dialog',   // the Google Form link (partners should prefer their personalised link)
+  PORTAL_URL:  'portal.html',   // the partner portal page (kept in the same folder/repository as this file); shown as a button on the Reporting page
   FRESH_DAYS:  90    // an update newer than this counts as "recent"
 };
 
@@ -3101,7 +3101,7 @@ async function fetchCSV(url) {
 
 async function loadLive() {
   const btn = document.getElementById('repFormLink');
-  if (btn && LIVE.PORTAL_URL) { btn.href = LIVE.PORTAL_URL; btn.style.display = 'inline-block'; }
+  if (btn && LIVE.PORTAL_URL) { btn.href = LIVE.PORTAL_URL; btn.style.display = 'inline-flex'; }
   if (!LIVE.FEED_URL) { setChip('off', 'Offline snapshot'); document.getElementById('repOffline').style.display = 'block'; setProjectData(parseCSV(FEED_BASELINE_CSV), 'baseline'); return; }
   let text, fromCache = false;
   try {
